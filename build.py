@@ -296,10 +296,10 @@ def build(offers, resources, today):
 <p>收录标准：正规活动核实官方现行页面才进有效列表，未核实的只进警示区；生活类只收真白嫖（实际支出 0 或 ≤1 元），补贴、满减、随机立减、折扣不收；资源只收原创、开源或官方免费内容。</p>
 <p class="domain">jakhub.eu.cc · 见山资源站</p>
 </footer>
-<script>{JS}</script><div id="floatcontact" style="position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:60;width:168px;background:var(--card,#fff);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -16px rgba(0,0,0,.28);padding:14px;text-align:center">
-<div style="font-weight:700;font-size:15px;margin-bottom:2px">站长 Jak</div>
-<div style="font-size:12px;color:var(--mut);line-height:1.55;margin-bottom:10px">免费AI/服务器/域名羊毛与干货资源，每日核实更新。交流与需求扫码加微信</div>
-<img src="wechat-qr.jpg" alt="站长微信二维码" width="140" height="140" style="border-radius:12px;object-fit:cover" loading="lazy">
+<script>{JS}</script><div id="floatcontact" style="position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:60;width:224px;background:var(--card,#fff);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -16px rgba(0,0,0,.28);padding:14px;text-align:center">
+<div style="font-weight:700;font-size:17px;margin-bottom:4px">站长 Jak</div>
+<div style="font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:10px">免费AI/服务器/域名羊毛与干货资源，每日核实更新。交流与需求扫码加微信</div>
+<img src="wechat-qr.jpg" alt="站长微信二维码" width="196" height="196" style="border-radius:12px;object-fit:cover" loading="lazy">
 <button id="floatclose" aria-label="关闭" style="position:absolute;top:6px;right:8px;border:0;background:transparent;color:var(--mut);font-size:16px;cursor:pointer;line-height:1">×</button>
 </div>
 <style>@media(max-width:900px){{#floatcontact{{top:auto;bottom:16px;right:14px;transform:none;width:118px;padding:10px}}#floatcontact img{{width:98px;height:98px}}}}</style>
