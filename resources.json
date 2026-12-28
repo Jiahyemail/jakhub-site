@@ -1,0 +1,787 @@
+{
+ "resources": [
+  {
+   "category": "提示词",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/a9464e86f9c5",
+   "extractCode": "",
+   "featured": true,
+   "id": 11,
+   "license": "原创",
+   "links": [],
+   "notes": "原创模板合集。AI 输出仅供参考，数据与政策请自行核实；请勿输入他人隐私与公司机密。",
+   "sizeFormat": "50个模板 · 6大场景 · 可逐条复制",
+   "source": "站长原创整理",
+   "status": "published",
+   "tagline": "6 大场景 50 条模板，填空即用，省下每次从零想提示词的半小时。",
+   "tags": [
+    "提示词",
+    "50个模板",
+    "副业",
+    "文案",
+    "编程"
+   ],
+   "title": "AI 提示词实战包 · 50 个可直接复制",
+   "updatedAt": "2026-12-26T02:10:58.375Z",
+   "verifiedAt": "2026-12-25"
+  },
+  {
+   "category": "羊毛教程",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/de666939936c",
+   "extractCode": "",
+   "featured": true,
+   "id": 14,
+   "license": "官方活动",
+   "links": [
+    {
+     "label": "AWS Free Tier 官网",
+     "url": "https://aws.amazon.com/free/?p=ft&z=subnav&loc=2"
+    },
+    {
+     "label": "Google Cloud 免费试用说明",
+     "url": "https://cloud.google.com/signup-faqs"
+    },
+    {
+     "label": "Azure 免费账户官网",
+     "url": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account?icid=azure-container-instances"
+    },
+    {
+     "label": "Oracle 官方·Always Free 资源说明",
+     "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm?Highlight=always+free"
+    }
+   ],
+   "notes": "官方新客户活动，金额/期限/绑卡要求以各官网为准。请用本人真实信息注册，切勿多账号领取。",
+   "sizeFormat": "四家对比表 · 附防扣费清单",
+   "source": "AWS / Google Cloud / Azure / Oracle 官网",
+   "status": "published",
+   "tagline": "AWS $200 / Google Cloud $300 / Azure $200 / Oracle 永久免费，一次领对不被扣费。",
+   "tags": [
+    "云厂商",
+    "新人赠金",
+    "AWS",
+    "Google Cloud",
+    "Azure",
+    "Oracle",
+    "附清单"
+   ],
+   "title": "云厂商新人赠金全攻略 · 四家对比附防扣费清单",
+   "updatedAt": "2026-12-26T02:09:07.413Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "效率模板",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/cc454c0e3d92",
+   "extractCode": "",
+   "featured": true,
+   "id": 19,
+   "license": "原创",
+   "links": [],
+   "notes": "原创模板工具包。帮你验证方向，不保证收入；请合规经营，不刷单不虚假宣传。",
+   "sizeFormat": "五件套模板 · 可复制填空",
+   "source": "站长原创整理",
+   "status": "published",
+   "tagline": "从选赛道到第一单的全套表格模板，复制填空就能执行，省下两周瞎忙。",
+   "tags": [
+    "副业",
+    "工具包",
+    "评分表",
+    "7天计划",
+    "附模板"
+   ],
+   "title": "副业启动工具包 · 评分表+7天计划+文案模板",
+   "updatedAt": "2026-12-26T02:09:07.397Z",
+   "verifiedAt": "2026-12-25"
+  },
+  {
+   "category": "学习资料",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/aea1dd4a4890",
+   "extractCode": "",
+   "featured": true,
+   "id": 23,
+   "license": "开源/CC",
+   "links": [
+    {
+     "label": "Datawhale All-in-RAG（GitHub）",
+     "url": "https://github.com/datawhalechina/all-in-rag"
+    },
+    {
+     "label": "Datawhale Hello-Agents（GitHub）",
+     "url": "https://github.com/datawhalechina/Hello-Agents"
+    },
+    {
+     "label": "微软 Generative AI for Beginners（GitHub）",
+     "url": "https://github.com/microsoft/generative-ai-for-beginners"
+    },
+    {
+     "label": "LangChain 官方文档",
+     "url": "https://docs.langchain.com/"
+    },
+    {
+     "label": "Dify 官方文档",
+     "url": "https://docs.dify.ai/en/home"
+    }
+   ],
+   "notes": "不含付费课程转存；Datawhale 系列为 CC BY-NC-SA 4.0（署名-非商业-相同方式共享），商用前先看原仓库协议。",
+   "sizeFormat": "8周计划 · 5个开源/官方资源 · 附验收标准",
+   "source": "Datawhale 开源教程、微软开源课与官方文档整理",
+   "status": "published",
+   "tagline": "不用买课：官方文档+开源教程，8 周从调 API 走到能交付的 Agent/RAG 项目。",
+   "tags": [
+    "AI",
+    "Agent",
+    "RAG",
+    "学习路线",
+    "开源教程",
+    "附8周计划"
+   ],
+   "title": "AI Agent 与 RAG 学习路线包：8周计划+开源项目清单",
+   "updatedAt": "2026-12-26T02:09:52.237Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "软件工具",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "",
+   "extractCode": "",
+   "featured": false,
+   "id": 32,
+   "license": "原创整理；restic BSD 2-Clause，rclone MIT（以官方为准）",
+   "links": [
+    {
+     "label": "restic官网（官方）",
+     "url": "https://restic.net/"
+    },
+    {
+     "label": "rclone sync官方文档",
+     "url": "https://rclone.org/commands/rclone_sync/"
+    }
+   ],
+   "notes": "2026-12-28新增：原创整理，命令按restic/rclone官方文档核实；提醒仓库密码丢失不可恢复、sync先dry-run。",
+   "sizeFormat": "实战包·含命令模板与演练表",
+   "source": "restic官网与rclone官方文档，2026-12-28核实",
+   "status": "published",
+   "tagline": "用两个开源工具把照片、文档、代码做成加密增量备份，并每月真恢复一次验证。",
+   "tags": [
+    "备份",
+    "restic",
+    "rclone",
+    "3-2-1",
+    "数据恢复",
+    "开源工具"
+   ],
+   "title": "个人数据备份实战包 · restic+rclone 3-2-1清单附恢复演练表",
+   "updatedAt": "2026-12-28T00:56:09.574Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "软件工具",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "",
+   "extractCode": "",
+   "featured": false,
+   "id": 31,
+   "license": "原创整理；Bitwarden为官方免费层，KeePassXC为开源免费软件",
+   "links": [
+    {
+     "label": "Bitwarden密码管理器计划（官方）",
+     "url": "https://bitwarden.com/help/password-manager-plans/"
+    },
+    {
+     "label": "KeePassXC官方下载",
+     "url": "https://keepassxc.org/download"
+    }
+   ],
+   "notes": "2026-12-27 核实 Bitwarden 官方计划页与 KeePassXC 官方下载页后原创整理；只给官方下载入口，不含任何破解或账号买卖内容。",
+   "sizeFormat": "选型决策表+7步迁移流程+清单与主密码模板",
+   "source": "Bitwarden 官方计划页、KeePassXC 官方下载页（2026-12-27 打开核实）",
+   "status": "published",
+   "tagline": "云同步选 Bitwarden 免费层、离线掌控选 KeePassXC，一次把弱密码和重复密码清干净。",
+   "tags": [
+    "密码管理",
+    "Bitwarden",
+    "KeePassXC",
+    "账号安全",
+    "两步验证",
+    "备份"
+   ],
+   "title": "密码管理迁移实战包 · Bitwarden免费层+KeePassXC离线库附迁移清单",
+   "updatedAt": "2026-12-27T00:57:11.651Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "学习资料",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "",
+   "extractCode": "",
+   "featured": false,
+   "id": 30,
+   "license": "原创整理；所链课程为官方免费资源",
+   "links": [
+    {
+     "label": "MDN Curriculum Core模块（官方）",
+     "url": "https://developer.mozilla.org/en-US/curriculum/core/"
+    },
+    {
+     "label": "freeCodeCamp全栈开发者课程（官方）",
+     "url": "https://www.freecodecamp.org/learn/full-stack-developer-v9"
+    }
+   ],
+   "notes": "2026-12-27 核实 MDN Curriculum Core 与 freeCodeCamp 全栈课程官方页后原创整理；只用官方免费资源，不含付费课程内容。",
+   "sizeFormat": "12周计划+9模块大纲+6门课清单+2个模板",
+   "source": "Mozilla MDN 官方课程页、freeCodeCamp 官方课程页（2026-12-27 打开核实）",
+   "status": "published",
+   "tagline": "用 Mozilla 官方大纲定方向、用 freeCodeCamp 免费练习落地，12周做出可展示的作品集。",
+   "tags": [
+    "前端",
+    "全栈",
+    "MDN",
+    "freeCodeCamp",
+    "自学路线",
+    "作品集"
+   ],
+   "title": "前端到全栈免费自学路线包 · MDN 9模块+freeCodeCamp 6课附12周计划",
+   "updatedAt": "2026-12-27T00:57:11.651Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "软件工具",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/5e23a2f21064",
+   "extractCode": "",
+   "featured": false,
+   "id": 29,
+   "license": "原创整理，字体图标为OFL/ISC/MIT等开源协议",
+   "links": [
+    {
+     "label": "Google Fonts授权FAQ（官方）",
+     "url": "https://fonts.google.com/faq?tid=321124133"
+    },
+    {
+     "label": "Lucide授权页（官方）",
+     "url": "https://lucide.dev/license"
+    },
+    {
+     "label": "思源黑体官方仓库（Adobe）",
+     "url": "https://github.com/adobe-fonts/source-han-sans"
+    }
+   ],
+   "notes": "Google Fonts FAQ页抓取时间为2026-12-12；思源黑体OFL依据Adobe官方博客更新说明，商用前请再核仓库LICENSE原文。",
+   "sizeFormat": "3个官方来源+核查表+署名模板",
+   "source": "Google Fonts官方FAQ、Lucide官方授权页、Adobe官方仓库",
+   "status": "published",
+   "tagline": "做站、做图、做产品前先查授权：三家官方来源加一张可复制核查表。",
+   "tags": [
+    "字体",
+    "图标",
+    "商用授权",
+    "Google Fonts",
+    "Lucide",
+    "思源黑体"
+   ],
+   "title": "商用免费字体与图标授权包 · 含授权核查表与署名模板",
+   "updatedAt": "2026-12-27T02:02:16.078Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "工具",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/79e5dc12f3c9",
+   "extractCode": "",
+   "featured": false,
+   "id": 28,
+   "license": "原创整理，官方免费计划",
+   "links": [
+    {
+     "label": "Workers限额（官方文档）",
+     "url": "https://developers.cloudflare.com/workers/platform/limits/"
+    },
+    {
+     "label": "Pages限额（官方文档）",
+     "url": "https://developers.cloudflare.com/pages/platform/limits"
+    },
+    {
+     "label": "Workers与Pages定价（官方）",
+     "url": "https://www.cloudflare.com/plans/developer-platform-pricing/"
+    }
+   ],
+   "notes": "限额为2026-12-26打开Cloudflare官方文档与定价页核实；免费计划可能调整，上线前请再看官方限额页。",
+   "sizeFormat": "限额表+部署清单+2个配置模板",
+   "source": "Cloudflare官方文档与官方定价页",
+   "status": "published",
+   "tagline": "静态站加轻量接口零月费上线：官方免费限额逐项对照，超限前先算清。",
+   "tags": [
+    "Cloudflare",
+    "免费建站",
+    "Pages",
+    "Workers",
+    "静态托管"
+   ],
+   "title": "Cloudflare 免费建站实战包 · Pages+Workers 限额表附部署清单",
+   "updatedAt": "2026-12-27T02:02:38.579Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "提示词",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/01257be4505e",
+   "extractCode": "",
+   "featured": false,
+   "id": 12,
+   "license": "原创",
+   "links": [],
+   "notes": "原创手册。税务与合同内容为一般性信息，不构成专业建议；谨防远程求职诈骗（先交钱的一律拒绝）。",
+   "sizeFormat": "全套手册 · 附话术模板与清单",
+   "source": "站长原创整理",
+   "status": "published",
+   "tagline": "简历结构、岗位筛选、投递话术、面试框架、收款报税——一站式省下几周摸索。",
+   "tags": [
+    "英文简历",
+    "远程工作",
+    "求职",
+    "面试",
+    "附清单"
+   ],
+   "title": "英文简历 + 海外远程求职全套手册",
+   "updatedAt": "2026-12-26T02:09:51.986Z",
+   "verifiedAt": "2026-12-25"
+  },
+  {
+   "category": "提示词",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/d45b16327a7d",
+   "extractCode": "",
+   "featured": false,
+   "id": 13,
+   "license": "原创",
+   "links": [],
+   "notes": "原创模板与流程。AI 生成内容请按发布平台规则标注；各工具对中英文提示词敏感度不同，可各试一版。",
+   "sizeFormat": "含3个完整示例 · 附拼接流程",
+   "source": "站长原创整理",
+   "status": "published",
+   "tagline": "口播结构+六段式生成提示词+3 个完整示例，照着拍/生成就能出片。",
+   "tags": [
+    "短视频",
+    "脚本",
+    "视频生成",
+    "提示词",
+    "附流程"
+   ],
+   "title": "短视频脚本与提示词库 · 附分段拼接流程",
+   "updatedAt": "2026-12-26T02:06:35.308Z",
+   "verifiedAt": "2026-12-25"
+  },
+  {
+   "category": "羊毛教程",
+   "deadline": "2026-12-31",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/b77e54337f45",
+   "extractCode": "",
+   "featured": false,
+   "id": 15,
+   "license": "官方活动",
+   "links": [
+    {
+     "label": "腾讯 TokenHub 新人免费体验包（官方文档）",
+     "url": "https://cloud.tencent.com/document/product/1823/130053"
+    },
+    {
+     "label": "百度千帆新用户免费额度（官方文档）",
+     "url": "https://cloud.baidu.com/doc/qianfan/s/Imi2rpirg?tab=guide"
+    },
+    {
+     "label": "阿里云百炼产品页",
+     "url": "https://www.aliyun.com/product/bailian"
+    },
+    {
+     "label": "智谱开放文档·快速开始",
+     "url": "https://docs.bigmodel.cn/cn/guide/start/quick-start"
+    },
+    {
+     "label": "硅基流动官网",
+     "url": "https://www.siliconflow.cn/"
+    }
+   ],
+   "notes": "官方新人额度/免费层，额度与期限以各控制台为准。百炼务必开启免费额度用完即停。",
+   "sizeFormat": "五家手册 · 含Python代码",
+   "source": "阿里云 / 百度智能云 / 腾讯云 / 智谱 / 硅基流动官网",
+   "status": "published",
+   "tagline": "百炼/千帆/TokenHub/智谱/硅基流动五家额度与代码一次收齐，TokenHub 截止 2026-12-31。",
+   "tags": [
+    "大模型",
+    "免费额度",
+    "百炼",
+    "千帆",
+    "TokenHub",
+    "智谱",
+    "含代码"
+   ],
+   "title": "国内大模型免费额度领取手册 · 含 Python 接入代码",
+   "updatedAt": "2026-12-26T02:07:29.866Z",
+   "verifiedAt": "2026-12-25"
+  },
+  {
+   "category": "AI资源",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/aba84a412954",
+   "extractCode": "",
+   "featured": false,
+   "id": 16,
+   "license": "官方免费",
+   "links": [
+    {
+     "label": "Gemini API 定价（Free tier）",
+     "url": "https://aistudio.google.com/docs/pricing?hl=id"
+    },
+    {
+     "label": "Groq 控制台·API Keys",
+     "url": "https://console.groq.com/keys"
+    },
+    {
+     "label": "OpenRouter 免费模型",
+     "url": "https://openrouter.ai/collections/free-models"
+    },
+    {
+     "label": "Deepgram 注册页",
+     "url": "https://console.deepgram.com/signup"
+    }
+   ],
+   "notes": "官方免费层/赠额，限额以各平台官网为准。免费层数据使用条款请先阅读，隐私数据勿入。",
+   "sizeFormat": "含fallback代码 · 附限额表",
+   "source": "Google / Groq / OpenRouter / Deepgram 官网",
+   "status": "published",
+   "tagline": "Gemini/Groq/OpenRouter/Deepgram 四个免费入口，一套代码自动切换不断线。",
+   "tags": [
+    "免费API",
+    "Gemini",
+    "Groq",
+    "OpenRouter",
+    "Deepgram",
+    "含代码"
+   ],
+   "title": "免费 AI API 接入实战 · 含 fallback 代码",
+   "updatedAt": "2026-12-26T02:08:13.978Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "工具",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/6320832e45f2",
+   "extractCode": "",
+   "featured": false,
+   "id": 17,
+   "license": "官方免费",
+   "links": [
+    {
+     "label": "Oracle 官方·Always Free 资源说明",
+     "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm?Highlight=always+free"
+    }
+   ],
+   "notes": "官方 Always Free，规格以 Oracle 官方文档为准。自建服务请及时更新补丁并做好备份。",
+   "sizeFormat": "全流程 · 附安全清单",
+   "source": "Oracle 官方文档",
+   "status": "published",
+   "tagline": "从抢免费机到域名 HTTPS 上线，一台 2 核 12GB 长期免费服务器全流程。",
+   "tags": [
+    "免费服务器",
+    "Oracle",
+    "建站",
+    "自建服务",
+    "附清单"
+   ],
+   "title": "免费服务器建站全流程 · Oracle ARM 附安全清单",
+   "updatedAt": "2026-12-26T02:07:29.848Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "工具",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/14e00f6b381f",
+   "extractCode": "",
+   "featured": false,
+   "id": 18,
+   "license": "官方免费",
+   "links": [
+    {
+     "label": "智谱开放文档·快速开始",
+     "url": "https://docs.bigmodel.cn/cn/guide/start/quick-start"
+    },
+    {
+     "label": "硅基流动官网",
+     "url": "https://www.siliconflow.cn/"
+    },
+    {
+     "label": "OpenRouter 免费模型",
+     "url": "https://openrouter.ai/collections/free-models"
+    },
+    {
+     "label": "Gemini API 定价（Free tier）",
+     "url": "https://aistudio.google.com/docs/pricing?hl=id"
+    },
+    {
+     "label": "Groq 控制台·API Keys",
+     "url": "https://console.groq.com/keys"
+    },
+    {
+     "label": "Deepgram 注册页",
+     "url": "https://console.deepgram.com/signup"
+    }
+   ],
+   "notes": "只整理官方免费层信息，不构成效果承诺；额度与条款以各官网为准。",
+   "sizeFormat": "六类任务 · 附决策表",
+   "source": "各平台官网",
+   "status": "published",
+   "tagline": "写作/编程/生图/视频/语音/搜索六类任务，每类免费额度与适合谁一次看清。",
+   "tags": [
+    "AI工具",
+    "导航",
+    "选型",
+    "免费额度",
+    "附决策表"
+   ],
+   "title": "AI 工具导航 · 按任务选型附决策表",
+   "updatedAt": "2026-12-26T02:08:13.963Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "效率模板",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/eeb69cab71d8",
+   "extractCode": "",
+   "featured": false,
+   "id": 20,
+   "license": "原创",
+   "links": [],
+   "notes": "原创实操手册。合规经营：不刷单、不虚假宣传、不售侵权品；交易全程走平台。",
+   "sizeFormat": "全流程手册 · 附防骗清单",
+   "source": "站长原创整理",
+   "status": "published",
+   "tagline": "选品、标题、议价、售后、防骗全流程，合规经营把闲置和服务卖出价。",
+   "tags": [
+    "闲鱼",
+    "卖货",
+    "话术",
+    "防骗",
+    "附清单"
+   ],
+   "title": "闲鱼卖货实操手册 · 附防骗清单",
+   "updatedAt": "2026-12-26T02:05:17.923Z",
+   "verifiedAt": "2026-12-25"
+  },
+  {
+   "category": "效率模板",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/015a54a4519a",
+   "extractCode": "",
+   "featured": false,
+   "id": 21,
+   "license": "原创",
+   "links": [],
+   "notes": "原创方法模板。删除重要记录前请列清单确认并保留备份。",
+   "sizeFormat": "方法+模板 · 可复制",
+   "source": "站长原创整理",
+   "status": "published",
+   "tagline": "时间戳+失效打标的记忆整理法，笔记不再越记越乱，找东西快十倍。",
+   "tags": [
+    "知识管理",
+    "笔记",
+    "记忆整理",
+    "周复盘",
+    "附模板"
+   ],
+   "title": "个人知识管理模板 · 记忆整理法+周复盘",
+   "updatedAt": "2026-12-26T02:05:17.907Z",
+   "verifiedAt": "2026-12-25"
+  },
+  {
+   "category": "工具",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/e5416a1280e8",
+   "extractCode": "",
+   "featured": false,
+   "id": 22,
+   "license": "原创",
+   "links": [],
+   "notes": "审查记录基于 2026-12-25 的版本；技能更新后请重新审查。安装前逐个查代码，拒绝整包自动安装。",
+   "sizeFormat": "精选清单 · 附审查方法",
+   "source": "站长审查记录整理",
+   "status": "published",
+   "tagline": "已审查的 3 个技能+审查四步法，装技能不踩供应链坑。",
+   "tags": [
+    "Muse",
+    "技能",
+    "Skill",
+    "审查",
+    "附风险表"
+   ],
+   "title": "Muse 技能精选与安装指南 · 附审查方法",
+   "updatedAt": "2026-12-26T02:05:53.343Z",
+   "verifiedAt": "2026-12-25"
+  },
+  {
+   "category": "学习资料",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/791e2f5c4e06",
+   "extractCode": "",
+   "featured": false,
+   "id": 24,
+   "license": "开源/CC",
+   "links": [
+    {
+     "label": "JavaGuide（GitHub）",
+     "url": "https://github.com/Snailclimb/JavaGuide/tree/main"
+    },
+    {
+     "label": "Hello 算法（GitHub）",
+     "url": "https://github.com/krahets/hello-algo"
+    },
+    {
+     "label": "codefather（GitHub）",
+     "url": "https://github.com/liyupi/codefather"
+    },
+    {
+     "label": "awesome-cs-fundamentals（GitHub）",
+     "url": "https://github.com/Serennity007/awesome-cs-fundamentals"
+    }
+   ],
+   "notes": "各开源仓库授权以原仓库为准；JavaGuide 等的付费专栏不在收录范围，请走作者官方渠道。",
+   "sizeFormat": "12周复习表 · 8个开源资源 · 附每日清单",
+   "source": "GitHub 开源题库整理",
+   "status": "published",
+   "tagline": "八股、算法、系统设计全用开源题库，12 周按表推进，不用买面试课。",
+   "tags": [
+    "面试",
+    "八股",
+    "算法",
+    "计算机基础",
+    "开源题库",
+    "附12周表"
+   ],
+   "title": "编程面试与计算机基础包：开源题库+12周复习表",
+   "updatedAt": "2026-12-26T02:05:53.326Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "软件工具",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/1530999a6988",
+   "extractCode": "",
+   "featured": false,
+   "id": 25,
+   "license": "官方免费/开源",
+   "links": [
+    {
+     "label": "LibreOffice 官方下载",
+     "url": "https://www.libreoffice.org/download/download-libreoffice/"
+    },
+    {
+     "label": "OBS Studio 官方下载",
+     "url": "https://obsproject.com/download"
+    },
+    {
+     "label": "GIMP 官方下载",
+     "url": "https://www.gimp.org/downloads/"
+    },
+    {
+     "label": "VS Code 官方下载",
+     "url": "https://code.visualstudio.com/Download"
+    }
+   ],
+   "notes": "只给官方下载入口，不提供破解版/激活工具；免费版限制与商用条件以各软件官网当前说明为准。",
+   "sizeFormat": "30款工具 · 7大场景 · 附装机顺序",
+   "source": "各软件官网与开源项目整理",
+   "status": "published",
+   "tagline": "办公、剪辑、修图、开发全免费正版，只给官方下载入口，不碰破解版。",
+   "tags": [
+    "免费软件",
+    "正版替代",
+    "桌面工具",
+    "官方下载",
+    "附装机清单"
+   ],
+   "title": "正版免费软件替代清单：30款桌面工具官方下载",
+   "updatedAt": "2026-12-26T02:06:35.375Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "摄影素材",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/bacb2588d198",
+   "extractCode": "",
+   "featured": false,
+   "id": 26,
+   "license": "官方免费",
+   "links": [
+    {
+     "label": "Pexels 授权页（官方）",
+     "url": "https://www.pexels.com/legal-pages/license/"
+    }
+   ],
+   "notes": "素材商用限制与航拍规定以各站授权页、官方空域规定当前版本为准；不提供绕过禁飞/限高的方法。",
+   "sizeFormat": "3站授权对照 · 航拍清单 · 附留档模板",
+   "source": "Pexels/Pixabay/Unsplash 授权页与官方航拍规定整理",
+   "status": "published",
+   "tagline": "免费素材能不能商用一次说清，航拍先合规再起飞。",
+   "tags": [
+    "摄影",
+    "剪辑素材",
+    "免费商用",
+    "航拍合规",
+    "附授权对照"
+   ],
+   "title": "摄影与剪辑免费素材包：素材站授权对照+航拍合规清单",
+   "updatedAt": "2026-12-26T02:02:15.416Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "学习资料",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/be8e8f948d6c",
+   "extractCode": "",
+   "featured": false,
+   "id": 27,
+   "license": "官方免费/公版",
+   "links": [],
+   "notes": "不提供盗版影视合集链接；免费范围与地区限制以各正版平台当前页面为准。",
+   "sizeFormat": "5类合法渠道 · 附判断方法与清单模板",
+   "source": "正版平台与 Internet Archive 公版馆藏整理",
+   "status": "published",
+   "tagline": "不追盗版合集：正版免费专区+公版影像，够看很久。",
+   "tags": [
+    "影视",
+    "纪录片",
+    "免费观影",
+    "公版影像",
+    "附渠道对照"
+   ],
+   "title": "合法免费影视与纪录片渠道清单",
+   "updatedAt": "2026-12-26T02:01:50.683Z",
+   "verifiedAt": "2026-12-25"
+  }
+ ],
+ "today": "2026-12-28",
+ "nextUpdate": "明天 09:00"
+}
