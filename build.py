@@ -290,14 +290,21 @@ def build(offers, resources, today):
 <div class="controls" data-sec="ziyuan">{rchips}<span class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" placeholder="搜索资源、标签…"></span></div>
 <div class="grid">{"".join(resource_card(r) for r in resources) or '<p class="empty">暂无资源。</p>'}</div>
 </section>
-<section id="contact" style="max-width:1120px;margin:8px auto 0;padding:0 22px"><div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center;background:var(--card,#fff);border:1px solid var(--line);border-radius:20px;padding:24px"><img src="wechat-qr.jpg" alt="站长微信二维码" width="150" height="150" style="border-radius:14px;object-fit:cover" loading="lazy"><div style="flex:1;min-width:240px"><h2 class="sectitle" style="margin:0 0 8px">站长 Jak</h2><p class="sub" style="margin:0;line-height:1.8">见山资源站站长，长期整理免费 AI 额度、免费服务器/域名与生活类真白嫖活动，资源只上原创、开源与官方免费干货，每条都核实官方页面再发布。想交流 AI 工具用法、羊毛领取、建站与资源需求，扫码加微信聊；有想看的干货主题也可以直接告诉我，下期安排。</p></div></div></section>
 </main>
 <footer>
 <p>更新时间：{now}（Asia/Shanghai），自动更新。活动信息以官方页面为准，领取前请核对截止、绑卡与自动续费条款。</p>
 <p>收录标准：正规活动核实官方现行页面才进有效列表，未核实的只进警示区；生活类只收真白嫖（实际支出 0 或 ≤1 元），补贴、满减、随机立减、折扣不收；资源只收原创、开源或官方免费内容。</p>
 <p class="domain">jakhub.eu.cc · 见山资源站</p>
 </footer>
-<script>{JS}</script></body></html>""", {"good": len(good), "warn": len(warn), "expired": len(expired), "resources": len(resources)}
+<script>{JS}</script><div id="floatcontact" style="position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:60;width:168px;background:var(--card,#fff);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -16px rgba(0,0,0,.28);padding:14px;text-align:center">
+<div style="font-weight:700;font-size:15px;margin-bottom:2px">站长 Jak</div>
+<div style="font-size:12px;color:var(--mut);line-height:1.55;margin-bottom:10px">免费AI/服务器/域名羊毛与干货资源，每日核实更新。交流与需求扫码加微信</div>
+<img src="wechat-qr.jpg" alt="站长微信二维码" width="140" height="140" style="border-radius:12px;object-fit:cover" loading="lazy">
+<button id="floatclose" aria-label="关闭" style="position:absolute;top:6px;right:8px;border:0;background:transparent;color:var(--mut);font-size:16px;cursor:pointer;line-height:1">×</button>
+</div>
+<style>@media(max-width:900px){#floatcontact{top:auto;bottom:16px;right:14px;transform:none;width:118px;padding:10px}#floatcontact img{width:98px;height:98px}}</style>
+<script>document.getElementById('floatclose').onclick=function(){document.getElementById('floatcontact').style.display='none'};</script>
+</body></html>""", {"good": len(good), "warn": len(warn), "expired": len(expired), "resources": len(resources)}
 
 def minify(doc):
     # 轻量 minify: 压缩 <style>/<script> 内空白与标签间空白，不动文本内容语义
