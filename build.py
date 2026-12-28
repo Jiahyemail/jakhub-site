@@ -50,7 +50,7 @@ def offer_card(o, today):
     if o.get("cardReq") == "yes": badges += '<span class="badge card">需绑卡</span>'
     name = esc((o.get("name") or "").replace("⚠️", "").replace("⚠", "").strip())
     url = o.get("sourceUrl") or ""
-    title = f'<a href="{esc(url)}" target="_blank" rel="noopener">{name}</a>' if url else name
+    title = f'<a href="{esc(url)}" target="_blank" rel="noopener" data-track="official" data-track-name="{name}">{name}</a>' if url else name
     meta = []
     if o.get("valueLabel"): meta.append(f'<span class="val">{esc(o["valueLabel"])}</span>')
     if o.get("deadlineLabel"): meta.append(f'截止：{esc(o["deadlineLabel"])}')
@@ -62,7 +62,7 @@ def offer_card(o, today):
     more = f'<div class="more" hidden>{rows}</div><button class="togglebtn" type="button">详情</button>' if rows else ""
     src = ""
     if url:
-        src = f'<a class="src" href="{esc(url)}" target="_blank" rel="noopener">{esc(o.get("sourceName") or "官方链接")} ↗</a>'
+        src = f'<a class="src" href="{esc(url)}" target="_blank" rel="noopener" data-track="official" data-track-name="{name}">{esc(o.get("sourceName") or "官方链接")} ↗</a>'
     search = esc(" ".join(str(o.get(k) or "") for k in ("name", "provider", "summary", "valueLabel")).lower())
     return f'''<article class="card{' warncard' if warn else ''}" data-cat="{esc(o.get("category"))}" data-search="{search}">
 <div class="chead"><span class="cat">{esc(CAT_LABEL.get(o.get("category"), o.get("category")))}</span><span class="prov">{esc(o.get("provider"))}</span>{badges}</div>
@@ -72,7 +72,7 @@ def offer_card(o, today):
 def resource_card(r):
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in (r.get("tags") or []))
     if r.get("driveUrl"):
-        dl = f'<a class="dl" href="{esc(r["driveUrl"])}" target="_blank" rel="noopener">夸克网盘下载</a>'
+        dl = f'<a class="dl" href="{esc(r["driveUrl"])}" target="_blank" rel="noopener" data-track="download" data-track-name="{esc(r.get("title"))}">夸克网盘下载</a>'
         if r.get("extractCode"): dl += f'<button class="code" data-code="{esc(r["extractCode"])}" title="点击复制提取码">提取码 {esc(r["extractCode"])}<span class="copyhint">复制</span></button>'
     else:
         dl = '<span class="pending">待上传</span>'
@@ -248,6 +248,14 @@ document.addEventListener('click',e=>{
 const nav=document.querySelector('nav');
 function onScroll(){nav.classList.toggle('scrolled',scrollY>24);}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+// click tracking (fire-and-forget, never blocks navigation)
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-track]');if(!el)return;
+ try{const payload=JSON.stringify({type:el.dataset.track,name:el.dataset.trackName||el.textContent.trim().slice(0,120)});
+  if(navigator.sendBeacon)navigator.sendBeacon('/api/click',new Blob([payload],{type:'application/json'}));
+  else fetch('/api/click',{method:'POST',headers:{'content-type':'application/json'},body:payload,keepalive:true}).catch(()=>{});
+ }catch(_){}},{passive:true});
+
 // count-up stats
 document.querySelectorAll('[data-count]').forEach(el=>{
  const target=+el.dataset.count;
@@ -295,7 +303,7 @@ def build(offers, resources, today):
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"见山资源站","url":"https://jakhub.eu.cc/","description":"每日核实的免费AI额度、服务器、域名与生活白嫖活动，以及干货资源包下载。","inLanguage":"zh-CN"}}</script>
 <style>{CSS}</style></head><body>
 <nav><div class="navin"><span class="logo">见山资源站</span>
-<div class="tabs"><a href="#yangmao">羊毛</a><a href="#ziyuan">资源</a></div></div></nav>
+<div class="tabs"><a href="#yangmao" data-track="tab" data-track-name="羊毛">羊毛</a><a href="#ziyuan" data-track="tab" data-track-name="资源">资源</a></div></div></nav>
 <header class="hero"><div class="heroin">
 <p class="eyebrow">见山资源站 · 每日核实 · 自动更新</p>
 <h1>真免费，才上架。</h1>
@@ -329,7 +337,7 @@ def build(offers, resources, today):
 <script>{JS}</script><div id="floatcontact" style="position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:60;width:224px;background:var(--card,#fff);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -16px rgba(0,0,0,.28);padding:14px;text-align:center">
 <div style="font-weight:700;font-size:17px;margin-bottom:4px">站长 Jak</div>
 <div style="font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:10px">免费AI/服务器/域名羊毛与干货资源，每日核实更新。交流与需求扫码加微信</div>
-<img src="wechat-qr.jpg" alt="站长微信二维码" width="196" height="196" style="border-radius:12px;object-fit:cover" loading="lazy">
+<img data-track="qr" data-track-name="站长微信二维码" src="wechat-qr.jpg" alt="站长微信二维码" width="196" height="196" style="border-radius:12px;object-fit:cover" loading="lazy">
 <button id="floatclose" aria-label="关闭" style="position:absolute;top:6px;right:8px;border:0;background:transparent;color:var(--mut);font-size:16px;cursor:pointer;line-height:1">×</button>
 </div>
 <style>@media(max-width:900px){{#floatcontact{{top:auto;bottom:16px;right:14px;transform:none;width:118px;padding:10px}}#floatcontact img{{width:98px;height:98px}}}}</style>

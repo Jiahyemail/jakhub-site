@@ -57,6 +57,13 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 <h1>站点状态</h1>
 <p class="sub" id="updated">正在加载…</p>
 
+
+<h2>访问数据（Cloudflare Web Analytics 真实数据）</h2>
+<div id="visitbox"><div class="card"><div class="empty">加载中…</div></div></div>
+
+<h2>点击埋点（近 7 天）</h2>
+<div id="clickbox"><div class="card"><div class="empty">加载中…</div></div></div>
+
 <h2>健康检测</h2>
 <div class="card" id="health"><div class="empty">检测中…</div></div>
 
@@ -73,12 +80,12 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 <div class="card"><h3>7 天内临期</h3><ul class="list" id="soon"></ul></div>
 </div>
 
-<h2>访问统计</h2>
+<h2>访问统计说明</h2>
 <div class="card">
-<h3>真实访问数据在 Cloudflare 后台</h3>
-<p>本站用 Cloudflare Web Analytics 统计访问人数、页面浏览、来源与设备。数据只在 Cloudflare 账号后台查看，本页不展示、也拿不到真实数字。</p>
-<p style="margin-top:14px"><a class="btn" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">去 Cloudflare 看访问数据</a></p>
-<p class="note">路径：登录后 Analytics &amp; Logs → Web Analytics → jakhub.eu.cc。</p>
+<h3>数据来源</h3>
+<p>顶部访问数据由 /api/stats 实时调 Cloudflare Web Analytics（RUM）返回，点击排行由 /api/click 读 KV 埋点计数。未配置时顶部会显示配置指引，不展示假数字。</p>
+<p style="margin-top:14px"><a class="btn" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">去 Cloudflare 看完整数据</a></p>
+<p class="note">路径：登录后 Analytics &amp; Logs → Web Analytics → jakhub.eu.cc。配置步骤见仓库 SETUP.md。</p>
 </div>
 
 <h2>快捷入口</h2>
@@ -138,7 +145,60 @@ function bars(el,counts){
   }).join(''):'<div class="empty">暂无数据</div>';
 }
 var CAT={ai:'AI',server:'服务器',domain:'域名',life:'生活'};
+
+function apiGet(path){
+  return fetch(path,{headers:{'x-admin-key':PASS},cache:'no-store'}).then(function(r){return r.json();});
+}
+function setupCard(title,hint){
+  return '<div class="card"><h3>'+esc(title)+'</h3><p>'+esc(hint||'')+'</p>'
+    +'<p class="note">配置步骤见仓库 SETUP.md：Pages 环境变量 CF_API_TOKEN / CF_ACCOUNT_ID / CF_SITE_TAG / ADMIN_KEY，KV 绑定 CLICK_KV，配置后重新部署。</p></div>';
+}
+function rankList(rows,empty){
+  if(!rows||!rows.length)return '<div class="empty">'+esc(empty)+'</div>';
+  var max=Math.max.apply(null,rows.map(function(r){return r.pageviews!=null?r.pageviews:r.count;}).concat([1]));
+  return rows.map(function(r){
+    var v=r.pageviews!=null?r.pageviews:r.count;
+    var sub=r.visits!=null?('访问 '+r.visits+' · 浏览 '+r.pageviews):('今日 '+r.today);
+    return '<div class="bar-row"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+esc(r.name)+'">'+esc(r.name)+'</span>'
+      +'<span class="bar"><i style="width:'+Math.round(v/max*100)+'%"></i></span><span>'+v+'</span></div>'
+      +'<div class="note" style="margin:-2px 0 4px">'+esc(sub)+'</div>';
+  }).join('');
+}
+function loadVisits(){
+  var box=document.getElementById('visitbox');
+  apiGet('/api/stats').then(function(d){
+    if(!d.configured){box.innerHTML=setupCard('访问数据未配置','缺少环境变量：'+(d.missing||[]).join('、')+'。'+(d.hint||''));return;}
+    if(d.error){box.innerHTML=setupCard('访问数据读取失败',d.error);return;}
+    box.innerHTML='<div class="grid">'
+      +'<div class="card"><div class="statnum">'+d.today.visits+'</div><div class="statlab">今日访问人数（'+esc(d.today.date)+'）</div></div>'
+      +'<div class="card"><div class="statnum">'+d.today.pageviews+'</div><div class="statlab">今日页面浏览</div></div>'
+      +'<div class="card"><div class="statnum">'+d.week.visits+'</div><div class="statlab">近 7 天访问人数</div></div>'
+      +'<div class="card"><div class="statnum">'+d.week.pageviews+'</div><div class="statlab">近 7 天页面浏览</div></div></div>'
+      +'<div class="grid" style="margin-top:14px">'
+      +'<div class="card"><h3>来源（近 7 天）</h3>'+rankList(d.referrers,'暂无来源数据')+'</div>'
+      +'<div class="card"><h3>设备（近 7 天）</h3>'+rankList(d.devices,'暂无设备数据')+'</div>'
+      +'<div class="card"><h3>国家/地区（近 7 天）</h3>'+rankList(d.countries,'暂无数据')+'</div>'
+      +'<div class="card"><h3>热门路径（近 7 天）</h3>'+rankList(d.paths,'暂无数据')+'</div></div>'
+      +(d.adminKeyConfigured?'':'<p class="note">提示：未设置 ADMIN_KEY 环境变量，/api/stats 目前无口令保护，建议按 SETUP.md 设置。</p>');
+  }).catch(function(e){box.innerHTML=setupCard('访问数据接口不可用','/api/stats 请求失败（'+e.message+'），Functions 部署后生效。');});
+}
+function loadClicks(){
+  var box=document.getElementById('clickbox');
+  apiGet('/api/click').then(function(d){
+    if(!d.configured){box.innerHTML=setupCard('点击埋点未配置',d.hint||'');return;}
+    if(d.error){box.innerHTML=setupCard('点击数据读取失败',d.error);return;}
+    var bt=d.byType||{};
+    box.innerHTML='<div class="grid">'
+      +'<div class="card"><div class="statnum">'+d.todayTotal+'</div><div class="statlab">今日点击总数</div></div>'
+      +'<div class="card"><div class="statnum">'+d.total+'</div><div class="statlab">近 7 天点击总数（'+esc(d.from)+' ~ '+esc(d.to)+'）</div></div></div>'
+      +'<div class="grid" style="margin-top:14px">'
+      +'<div class="card"><h3>下载点击 Top</h3>'+rankList(bt.download,'暂无下载点击')+'</div>'
+      +'<div class="card"><h3>官方链接点击 Top</h3>'+rankList(bt.official,'暂无官方链接点击')+'</div>'
+      +'<div class="card"><h3>二维码 / 标签页点击</h3>'+rankList((bt.qr||[]).concat(bt.tab||[]),'暂无数据')+'</div></div>';
+  }).catch(function(e){box.innerHTML=setupCard('点击接口不可用','/api/click 请求失败（'+e.message+'），Functions 部署后生效。');});
+}
 function load(){
+  loadVisits();loadClicks();
   checkHealth();
   Promise.all([fetchJson('offers.json'),fetchJson('resources.json')]).then(function(res){
     var offers=(res[0].offers||res[0]||[]).filter(function(o){return !o.dismissed;});
