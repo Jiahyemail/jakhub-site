@@ -302,8 +302,8 @@ def build(offers, resources, today):
 <img src="wechat-qr.jpg" alt="站长微信二维码" width="140" height="140" style="border-radius:12px;object-fit:cover" loading="lazy">
 <button id="floatclose" aria-label="关闭" style="position:absolute;top:6px;right:8px;border:0;background:transparent;color:var(--mut);font-size:16px;cursor:pointer;line-height:1">×</button>
 </div>
-<style>@media(max-width:900px){#floatcontact{top:auto;bottom:16px;right:14px;transform:none;width:118px;padding:10px}#floatcontact img{width:98px;height:98px}}</style>
-<script>document.getElementById('floatclose').onclick=function(){document.getElementById('floatcontact').style.display='none'};</script>
+<style>@media(max-width:900px){{#floatcontact{{top:auto;bottom:16px;right:14px;transform:none;width:118px;padding:10px}}#floatcontact img{{width:98px;height:98px}}}}</style>
+<script>document.getElementById('floatclose').onclick=function(){{document.getElementById('floatcontact').style.display='none'}};</script>
 </body></html>""", {"good": len(good), "warn": len(warn), "expired": len(expired), "resources": len(resources)}
 
 def minify(doc):
