@@ -12,7 +12,7 @@
 
 规则:
   - dismissed 条目不展示
-  - expired 条目放羊毛区底部「已失效」折叠区（不占主列表，避免误领）
+  - expired 条目不在公开站展示（用户2026-12-28要求）
   - 警示/待核（name 含 ⚠ 或 verifiedAt=待直核）单独分区，红色标注
   - 按 discoveredAt 倒序，3 天内标「新发现」
 """
@@ -251,8 +251,7 @@ def build(offers, resources, today):
     if warn:
         warn_html = f'<details class="fold warnfold"><summary><span class="warnhead">警示 / 待核实</span><span class="badge warn">{len(warn)} 条</span></summary><div class="foldbody"><p class="foldnote">以下未核实到官方来源，仅作线索，领取前请自行核对官方页面，谨防过期与骗局。展开后加载。</p></div><template><div class="grid">' + "".join(offer_card(o, today) for o in warn) + "</div></template></details>"
     exp_html = ""
-    if expired:
-        exp_html = f'<details class="fold"><summary>已失效<span class="badge card">{len(expired)} 条</span></summary><div class="foldbody"><p class="foldnote">以下活动已结束，仅留档，勿再领取。展开后加载。</p></div><template><div class="grid">' + "".join(offer_card(o, today) for o in expired) + "</div></template></details>"
+    exp_html = ''
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
