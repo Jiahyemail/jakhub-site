@@ -91,7 +91,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,
 ::selection{background:rgba(0,113,227,.18)}
 nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);background:var(--nav);border-bottom:1px solid var(--line);transition:box-shadow .3s}
 nav.scrolled{box-shadow:0 6px 24px -12px rgba(0,0,0,.18)}
-.navin{max-width:1600px;margin:auto;padding:10px 22px;display:flex;align-items:center;gap:20px;transition:padding .3s}
+.navin{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;gap:20px;transition:padding .3s}
 nav.scrolled .navin{padding-top:9px;padding-bottom:9px}
 .logo{font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
 .tabs{display:flex;gap:2px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px}
@@ -100,25 +100,15 @@ nav.scrolled .navin{padding-top:9px;padding-bottom:9px}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 300px at 18% -60px,rgba(0,113,227,.13),transparent 65%),radial-gradient(520px 280px at 88% -40px,rgba(0,113,227,.08),transparent 65%)}
 .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;mask-image:radial-gradient(75% 90% at 50% 0,#000 30%,transparent 100%);-webkit-mask-image:radial-gradient(75% 90% at 50% 0,#000 30%,transparent 100%)}
-.heroin{position:relative;z-index:1;max-width:1600px;margin:auto;padding:12px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.herotitle{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;min-width:0}
-.eyebrow{margin:0;white-space:nowrap;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--blue)}
-h1{font-size:25px;line-height:1.15;margin:0;white-space:nowrap;letter-spacing:-.025em;font-weight:700}
-.herosub{margin:0;color:var(--mut);font-size:14px}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 0 auto}
+.heroin{position:relative;z-index:1;max-width:1120px;margin:auto;padding:26px 22px 20px}
+.eyebrow{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--blue)}
+h1{font-size:30px;line-height:1.15;margin:0 0 8px;letter-spacing:-.025em;font-weight:700}
+.herosub{margin:0;max-width:640px;color:var(--mut);font-size:15.5px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .stat{display:flex;align-items:baseline;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;box-shadow:var(--shadow)}
 .stat b{font-size:17px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--mut)}
-main{max-width:1600px;margin:auto;padding:14px 22px 8px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-section.tabpage{display:block;min-width:0}
-@media(min-width:901px){
- .navin,.heroin,main,footer{padding-right:268px}
- section.tabpage{height:calc(100dvh - 148px);overflow-y:auto;overscroll-behavior:contain;padding:2px 6px 16px 2px;scrollbar-width:thin}
- .colhead{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:8px 2px 2px;margin:-2px -2px 0}
- .controls{top:0}
- .grid{grid-template-columns:1fr}
- footer{margin-top:10px;padding-top:12px;padding-bottom:18px}
-}
+main{max-width:1120px;margin:auto;padding:20px 22px 8px}section.tabpage{display:none}section.tabpage.active{display:block}
 section{scroll-margin-top:72px}
 
 .sechead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
@@ -178,7 +168,7 @@ details.fold .foldbody{padding:2px 20px 20px}
 .foldnote{color:var(--mut);font-size:13.5px;margin:0 0 14px}
 .warnhead{color:#d70015}
 .empty{color:var(--mut);padding:28px 0;text-align:center}
-footer{max-width:1600px;margin:28px auto 0;padding:20px 22px 40px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;line-height:1.75}
+footer{max-width:1120px;margin:28px auto 0;padding:20px 22px 40px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;line-height:1.75}
 footer p{margin:0 0 8px}footer .domain{font-weight:600;color:var(--ink)}
 .more{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
 .togglebtn{align-self:flex-start;border:0;background:none;color:var(--blue);font-size:13px;font-weight:600;cursor:pointer;padding:4px 0 0;font-family:inherit}
@@ -187,8 +177,7 @@ footer p{margin:0 0 8px}footer .domain{font-weight:600;color:var(--ink)}
 .pager .count{color:var(--mut);font-size:13.5px}
 .morebtn{border:1px solid var(--line);background:var(--chip);color:var(--blue);border-radius:999px;padding:8px 26px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .22s}
 .morebtn:hover{border-color:rgba(0,113,227,.45);transform:translateY(-1px)}
-@media(max-width:900px){main{display:block}section.tabpage{display:none}section.tabpage.active{display:block}.stats{margin-left:0}}
-@media(max-width:640px){.heroin{padding:14px 16px}h1{font-size:24px}.stat{flex:none}.controls{top:51px}main{padding:16px 14px 8px}.navin{padding-left:16px;padding-right:16px}.card{padding:13px 14px}}
+@media(max-width:640px){h1{font-size:30px}.heroin{padding:22px 16px 16px}h1{font-size:26px}.stat{flex:none}.controls{top:51px}main{padding:16px 14px 8px}.navin{padding-left:16px;padding-right:16px}.card{padding:13px 14px}}
 @media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#a1a1a6;--line:rgba(255,255,255,.12);--chip:#1c1c1e;--soft:#2c2c2e;--nav:rgba(22,22,23,.72);--warnbg:#241210;--shadow:0 1px 2px rgba(0,0,0,.4);--shadow-h:0 18px 36px -14px rgba(0,0,0,.7)}
 .badge.exp{color:#ff9f0a}.badge.warn{color:#ff6961}.pending{color:#ff9f0a}.warnhead{color:#ff6961}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}.card:hover{transform:none}}
@@ -240,13 +229,9 @@ document.addEventListener('click',e=>{
  m.hidden=!m.hidden;b.textContent=m.hidden?'详情':'收起';});
 // tabs (hash synced)
 const tabs=document.querySelectorAll('.tabs a');
-const mqDesk=matchMedia('(min-width:901px)');
 function showTab(id){if(id!=='ziyuan')id='yangmao';
- if(mqDesk.matches){document.querySelectorAll('section.tabpage').forEach(x=>x.classList.add('active'));}
- else document.querySelectorAll('section.tabpage').forEach(x=>x.classList.toggle('active',x.id===id));
- tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
- const col=document.getElementById(id);if(col&&mqDesk.matches)col.scrollTop=0;}
-mqDesk.addEventListener('change',()=>showTab(location.hash.slice(1)));
+ document.querySelectorAll('section.tabpage').forEach(x=>x.classList.toggle('active',x.id===id));
+ tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));}
 tabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
  const id=a.getAttribute('href').slice(1);
  if(location.hash==='#'+id)showTab(id);else location.hash=id;}));
@@ -312,7 +297,9 @@ def build(offers, resources, today):
 <nav><div class="navin"><span class="logo">见山资源站</span>
 <div class="tabs"><a href="#yangmao">羊毛</a><a href="#ziyuan">资源</a></div></div></nav>
 <header class="hero"><div class="heroin">
-<div class="herotitle"><h1>真免费，才上架。</h1><p class="herosub">免费 AI 额度、服务器、域名与生活白嫖逐条核实官方页；干货资源夸克直下。补贴满减不收。</p></div>
+<p class="eyebrow">见山资源站 · 每日核实 · 自动更新</p>
+<h1>真免费，才上架。</h1>
+<p class="herosub">免费 AI 额度、服务器、域名与生活白嫖，逐条核实官方页面；干货资源包夸克直下。补贴、满减、随机立减一律不收。</p>
 <div class="stats">
 <div class="stat"><b data-count="{len(good)}">0</b><span>有效羊毛</span></div>
 <div class="stat"><b data-count="{new_count}">0</b><span>近 3 天新发现</span></div>
@@ -321,15 +308,15 @@ def build(offers, resources, today):
 </div></div></header>
 <main>
 <section id="yangmao" class="tabpage active">
-<div class="colhead"><div class="sechead"><h2 class="sectitle">羊毛</h2><p class="sub">最新在前 · 官方链接直达 · 临期与绑卡一眼看清</p></div>
-<div class="controls" data-sec="yangmao">{chips}<span class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" placeholder="搜索活动、厂商…"></span></div></div>
+<div class="sechead"><h2 class="sectitle">羊毛</h2><p class="sub">最新在前 · 官方链接直达 · 临期与绑卡一眼看清</p></div>
+<div class="controls" data-sec="yangmao">{chips}<span class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" placeholder="搜索活动、厂商…"></span></div>
 <div class="grid" id="grid-yangmao">{"".join(offer_card(o, today) for o in good) or '<p class="empty">暂无有效活动。</p>'}</div>
 <div class="pager" data-sec="yangmao"><span class="count"></span><button class="morebtn" type="button">加载更多</button></div>
 {warn_html}{exp_html}
 </section>
 <section id="ziyuan" class="tabpage">
-<div class="colhead"><div class="sechead"><h2 class="sectitle">资源</h2><p class="sub">原创与开源 / 官方免费干货包 · 夸克网盘下载 · 提取码点一下复制</p></div>
-<div class="controls" data-sec="ziyuan">{rchips}<span class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" placeholder="搜索资源、标签…"></span></div></div>
+<div class="sechead"><h2 class="sectitle">资源</h2><p class="sub">原创与开源 / 官方免费干货包 · 夸克网盘下载 · 提取码点一下复制</p></div>
+<div class="controls" data-sec="ziyuan">{rchips}<span class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" placeholder="搜索资源、标签…"></span></div>
 <div class="grid" id="grid-ziyuan">{"".join(resource_card(r) for r in resources) or '<p class="empty">暂无资源。</p>'}</div>
 <div class="pager" data-sec="ziyuan"><span class="count"></span><button class="morebtn" type="button">加载更多</button></div>
 </section>
