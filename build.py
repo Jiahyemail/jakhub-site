@@ -166,10 +166,10 @@ def build(offers, resources, today):
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>jakhub · 羊毛与资源</title>
+<title>见山资源站 · 羊毛与资源</title>
 <meta name="description" content="每日核实的免费 AI 额度、服务器、域名与生活白嫖活动，以及干货资源包下载。">
 <style>{CSS}</style></head><body>
-<nav><div class="navin"><span class="logo">jakhub</span>
+<nav><div class="navin"><span class="logo">见山资源站</span>
 <div class="tabs"><a href="#yangmao">羊毛</a><a href="#ziyuan">资源</a></div></div></nav>
 <main>
 <section id="yangmao">
