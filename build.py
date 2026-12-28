@@ -264,7 +264,7 @@ def build(offers, resources, today):
     expired = [o for o in offers if o.get("displayStatus") == "expired"]
     good = [o for o in live if not is_warn(o)]
     warn = [o for o in live if is_warn(o)]
-    resources = [r for r in resources if r.get("status") in (None, "", "published")]
+    resources = [r for r in resources if r.get("status") in (None, "", "published") and (r.get("driveUrl") or "").strip()]  # 待上传（无下载链接）不对外显示，用户2026-12-28要求
     resources.sort(key=lambda r: (bool(r.get("featured")), r.get("updatedAt") or ""), reverse=True)
     rcats = ["全部"] + sorted({r.get("category") for r in resources if r.get("category")})
     now = datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
