@@ -54,12 +54,12 @@ def offer_card(o, today):
     meta = []
     if o.get("valueLabel"): meta.append(f'<span class="val">{esc(o["valueLabel"])}</span>')
     if o.get("deadlineLabel"): meta.append(f'截止：{esc(o["deadlineLabel"])}')
-    meta.append(CARD.get(o.get("cardReq"), "绑卡未明"))
-    if disc: meta.append(f'发现 {esc(disc)}')
-    if o.get("verifiedAt"): meta.append(f'核实 {esc(o["verifiedAt"])}')
     rows = ""
     for label, key in [("资格", "eligibility"), ("续费/后续", "renewal"), ("注意", "note")]:
         if o.get(key): rows += f'<p class="row"><span>{label}</span>{esc(o[key])}</p>'
+    extra_meta = " · ".join(x for x in [CARD.get(o.get("cardReq"), "绑卡未明"), (f'发现 {disc}' if disc else ""), (f'核实 {o["verifiedAt"]}' if o.get("verifiedAt") else "")] if x)
+    if extra_meta: rows = f'<p class="row"><span>信息</span>{esc(extra_meta)}</p>' + rows
+    more = f'<div class="more" hidden>{rows}</div><button class="togglebtn" type="button">详情</button>' if rows else ""
     src = ""
     if url:
         src = f'<a class="src" href="{esc(url)}" target="_blank" rel="noopener">{esc(o.get("sourceName") or "官方链接")} ↗</a>'
@@ -67,7 +67,7 @@ def offer_card(o, today):
     return f'''<article class="card{' warncard' if warn else ''}" data-cat="{esc(o.get("category"))}" data-search="{search}">
 <div class="chead"><span class="cat">{esc(CAT_LABEL.get(o.get("category"), o.get("category")))}</span><span class="prov">{esc(o.get("provider"))}</span>{badges}</div>
 <h3>{title}</h3><p class="sum">{esc(o.get("summary"))}</p>
-<p class="meta">{" · ".join(meta)}</p>{rows}{src}</article>'''
+<p class="meta">{" · ".join(meta)}</p>{more}<div class="cardfoot">{src}</div></article>'''
 
 def resource_card(r):
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in (r.get("tags") or []))
@@ -82,8 +82,7 @@ def resource_card(r):
     return f'''<article class="card" data-cat="{esc(r.get("category"))}" data-search="{search}">
 <div class="chead"><span class="cat">{esc(r.get("category"))}</span>{feat}</div>
 <h3>{esc(r.get("title"))}</h3><p class="sum">{esc(r.get("tagline"))}</p>
-<p class="meta">{esc(r.get("sizeFormat"))}{" · 更新 " + esc(upd) if upd else ""}{" · " + esc(r.get("license")) if r.get("license") else ""}</p>
-<div class="tags">{tags}</div><div class="dlrow">{dl}</div></article>'''
+<div class="more" hidden><p class="meta">{esc(r.get("sizeFormat"))}{" · 更新 " + esc(upd) if upd else ""}{" · " + esc(r.get("license")) if r.get("license") else ""}</p><div class="tags">{tags}</div></div><button class="togglebtn" type="button">详情</button><div class="dlrow">{dl}</div></article>'''
 
 CSS = """
 :root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--blue:#0071e3;--blue2:#0060c9;--chip:#fff;--soft:#f2f2f7;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.12);--shadow-h:0 2px 4px rgba(0,0,0,.05),0 18px 36px -14px rgba(0,0,0,.20);--nav:rgba(251,251,253,.72);--warnbg:#fff6f5;--radius:20px}
@@ -101,22 +100,22 @@ nav.scrolled .navin{padding-top:9px;padding-bottom:9px}
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 300px at 18% -60px,rgba(0,113,227,.13),transparent 65%),radial-gradient(520px 280px at 88% -40px,rgba(0,113,227,.08),transparent 65%)}
 .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:44px 44px;opacity:.35;mask-image:radial-gradient(75% 90% at 50% 0,#000 30%,transparent 100%);-webkit-mask-image:radial-gradient(75% 90% at 50% 0,#000 30%,transparent 100%)}
-.heroin{position:relative;z-index:1;max-width:1120px;margin:auto;padding:52px 22px 40px}
-.eyebrow{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--blue)}
-h1{font-size:36px;line-height:1.15;margin:0 0 12px;letter-spacing:-.025em;font-weight:700}
+.heroin{position:relative;z-index:1;max-width:1120px;margin:auto;padding:26px 22px 20px}
+.eyebrow{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--blue)}
+h1{font-size:30px;line-height:1.15;margin:0 0 8px;letter-spacing:-.025em;font-weight:700}
 .herosub{margin:0;max-width:640px;color:var(--mut);font-size:15.5px}
-.stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px;min-width:128px;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{display:flex;align-items:baseline;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;box-shadow:var(--shadow)}
+.stat b{font-size:17px;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;color:var(--mut)}
-main{max-width:1120px;margin:auto;padding:36px 22px 8px}
+main{max-width:1120px;margin:auto;padding:20px 22px 8px}section.tabpage{display:none}section.tabpage.active{display:block}
 section{scroll-margin-top:72px}
-#ziyuan{margin-top:56px}
+
 .sechead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
-.sectitle{font-size:26px;margin:0;letter-spacing:-.02em}
+.sectitle{font-size:22px;margin:0;letter-spacing:-.02em}
 .sub{color:var(--mut);margin:0;font-size:14px}
 .subhead{font-size:19px;margin:40px 0 6px;letter-spacing:-.01em}
-.controls{position:sticky;top:53px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;margin:16px -6px 20px;padding:10px 6px;align-items:center;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px}
+.controls{position:sticky;top:53px;z-index:40;display:flex;flex-wrap:wrap;gap:8px;margin:12px -6px 14px;padding:8px 6px;align-items:center;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px}
 .chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 16px;font-size:14px;font-weight:500;cursor:pointer;transition:all .22s;font-family:inherit}
 .chip:hover{border-color:rgba(0,113,227,.45);color:var(--blue);transform:translateY(-1px)}
 .chip.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px -6px rgba(0,113,227,.6)}
@@ -124,8 +123,8 @@ section{scroll-margin-top:72px}
 .searchwrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--mut);pointer-events:none}
 input[type=search]{width:100%;border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 38px;font-size:14px;background:var(--chip);color:inherit;font-family:inherit;outline:none;transition:all .22s;-webkit-appearance:none;appearance:none}
 input[type=search]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,113,227,.15)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:16px}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);overflow:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s;display:flex;flex-direction:column}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);overflow:hidden;transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s,border-color .28s;display:flex;flex-direction:column}
 .card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(0,113,227,.09),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
 .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-h);border-color:rgba(0,113,227,.28)}
 .card:hover::before{opacity:1}
@@ -134,32 +133,32 @@ input[type=search]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,11
 .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
 .card.reveal.in:hover{transform:translateY(-3px)}
 .warncard{border-color:rgba(215,0,21,.28)}
-.chead{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.chead{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
 .cat{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.04em;background:rgba(0,113,227,.09);padding:2px 9px;border-radius:999px}
 .prov{font-size:13px;color:var(--mut)}
 .badge{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:rgba(0,113,227,.1);color:var(--blue)}
 .badge.exp{background:rgba(255,149,0,.14);color:#b25e00}
 .badge.warn{background:rgba(215,0,21,.1);color:#d70015}
 .badge.card{background:var(--soft);color:var(--mut)}
-h3{font-size:16.5px;margin:0 0 7px;line-height:1.42;letter-spacing:-.01em}
+h3{font-size:15.5px;margin:0 0 4px;line-height:1.42;letter-spacing:-.01em}
 h3 a{color:inherit;text-decoration:none;transition:color .2s}h3 a:hover{color:var(--blue)}
-.sum{margin:0 0 10px;color:var(--ink)}
+.sum{margin:0 0 6px;color:var(--ink);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta{color:var(--mut);font-size:13px;margin:0 0 6px;line-height:1.65}
 .val{color:var(--blue);font-weight:700}
 .row{font-size:13.5px;margin:5px 0;color:var(--ink);opacity:.88}
 .row span{display:inline-block;color:var(--mut);font-weight:600;margin-right:7px}
-.src{margin-top:auto;padding-top:12px;font-size:13.5px;font-weight:600;color:var(--blue);text-decoration:none}
+.src{font-size:13.5px;font-size:13.5px;font-weight:600;color:var(--blue);text-decoration:none}
 .src:hover{text-decoration:underline;text-underline-offset:3px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
 .tag{font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--mut)}
-.dlrow{margin-top:auto;padding-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dlrow{margin-top:auto;padding-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .dl{background:var(--blue);color:#fff;text-decoration:none;border-radius:999px;padding:8px 20px;font-size:14px;font-weight:600;box-shadow:0 8px 18px -8px rgba(0,113,227,.65);transition:all .22s}
 .dl:hover{background:var(--blue2);transform:translateY(-1px)}
 .code{font-size:13px;color:var(--mut);background:var(--soft);border:1px dashed var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;font-family:inherit;transition:all .2s}
 .code:hover{color:var(--blue);border-color:rgba(0,113,227,.4)}
 .copyhint{margin-left:6px;font-weight:600;color:var(--blue)}
 .pending{font-size:13.5px;font-weight:600;color:#b25e00;background:rgba(255,149,0,.12);padding:5px 13px;border-radius:999px}
-details.fold{margin-top:34px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+details.fold{margin-top:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);overflow:hidden}
 details.fold.warnfold{background:var(--warnbg);border-color:rgba(215,0,21,.25)}
 details.fold summary{cursor:pointer;list-style:none;padding:16px 20px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px;user-select:none}
 details.fold summary::-webkit-details-marker{display:none}
@@ -169,9 +168,16 @@ details.fold .foldbody{padding:2px 20px 20px}
 .foldnote{color:var(--mut);font-size:13.5px;margin:0 0 14px}
 .warnhead{color:#d70015}
 .empty{color:var(--mut);padding:28px 0;text-align:center}
-footer{max-width:1120px;margin:44px auto 0;padding:26px 22px 48px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;line-height:1.75}
+footer{max-width:1120px;margin:28px auto 0;padding:20px 22px 40px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;line-height:1.75}
 footer p{margin:0 0 8px}footer .domain{font-weight:600;color:var(--ink)}
-@media(max-width:640px){h1{font-size:30px}.heroin{padding:38px 20px 32px}.stat{min-width:calc(50% - 7px);flex:1}.controls{top:51px}main{padding:28px 16px 8px}.navin{padding-left:16px;padding-right:16px}.card{padding:17px}}
+.more{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.togglebtn{align-self:flex-start;border:0;background:none;color:var(--blue);font-size:13px;font-weight:600;cursor:pointer;padding:4px 0 0;font-family:inherit}
+.cardfoot{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:10px}
+.pager{display:flex;align-items:center;gap:14px;justify-content:center;margin:20px 0 4px}
+.pager .count{color:var(--mut);font-size:13.5px}
+.morebtn{border:1px solid var(--line);background:var(--chip);color:var(--blue);border-radius:999px;padding:8px 26px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .22s}
+.morebtn:hover{border-color:rgba(0,113,227,.45);transform:translateY(-1px)}
+@media(max-width:640px){h1{font-size:30px}.heroin{padding:22px 16px 16px}h1{font-size:26px}.stat{flex:none}.controls{top:51px}main{padding:16px 14px 8px}.navin{padding-left:16px;padding-right:16px}.card{padding:13px 14px}}
 @media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#a1a1a6;--line:rgba(255,255,255,.12);--chip:#1c1c1e;--soft:#2c2c2e;--nav:rgba(22,22,23,.72);--warnbg:#241210;--shadow:0 1px 2px rgba(0,0,0,.4);--shadow-h:0 18px 36px -14px rgba(0,0,0,.7)}
 .badge.exp{color:#ff9f0a}.badge.warn{color:#ff6961}.pending{color:#ff9f0a}.warnhead{color:#ff6961}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}.card:hover{transform:none}}
@@ -194,19 +200,44 @@ function watchReveals(root){(root||document).querySelectorAll('.card:not(.in)').
 watchReveals(document);
 document.querySelectorAll('details.fold').forEach(d=>{
  d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.rendered){d.dataset.rendered='1';
-  const t=d.querySelector('template');if(t){d.querySelector('.foldbody').appendChild(t.content.cloneNode(true));watchReveals(d);const sec=d.closest('section').id;if(FSTATE[sec])filt(sec,...FSTATE[sec]);}}});});
-// filtering
-const FSTATE={};
-function filt(sec,cat,q){FSTATE[sec]=[cat,q];document.querySelectorAll('#'+sec+' .card').forEach(c=>{
- const ok=(cat==='all'||c.dataset.cat===cat)&&(!q||c.dataset.search.includes(q));
- c.style.display=ok?'':'none';if(ok)c.classList.add('in');});}
+  const t=d.querySelector('template');if(t){d.querySelector('.foldbody').appendChild(t.content.cloneNode(true));watchReveals(d);const sec=d.closest('section').id;if(FSTATE[sec])filt(sec);}}});});
+// filtering + pagination (12 per batch)
+const PAGE=12,FSTATE={yangmao:{cat:'all',q:'',shown:PAGE},ziyuan:{cat:'all',q:'',shown:PAGE}};
+function filt(sec){const st=FSTATE[sec];let total=0,vis=0;
+ document.querySelectorAll('#grid-'+sec+' .card').forEach(c=>{
+  const ok=(st.cat==='all'||c.dataset.cat===st.cat)&&(!st.q||c.dataset.search.includes(st.q));
+  if(ok){total++;if(vis<st.shown){c.style.display='';c.classList.add('in');vis++;}else c.style.display='none';}
+  else c.style.display='none';});
+ document.querySelectorAll('#'+sec+' details.fold .card').forEach(c=>{
+  const ok=(st.cat==='all'||c.dataset.cat===st.cat)&&(!st.q||c.dataset.search.includes(st.q));
+  c.style.display=ok?'':'none';if(ok)c.classList.add('in');});
+ const pager=document.querySelector('.pager[data-sec="'+sec+'"]');
+ if(pager){pager.querySelector('.count').textContent='共 '+total+' 条 · 已显示 '+vis+' 条';
+  pager.querySelector('.morebtn').style.display=vis<total?'':'none';}}
 document.querySelectorAll('.controls').forEach(box=>{
- const sec=box.dataset.sec;let cat='all';
- const input=box.querySelector('input');
+ const sec=box.dataset.sec;const input=box.querySelector('input');
  box.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
   box.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');
-  cat=ch.dataset.cat;filt(sec,cat,input.value.trim().toLowerCase());});
- input.oninput=()=>filt(sec,cat,input.value.trim().toLowerCase());});
+  FSTATE[sec].cat=ch.dataset.cat;FSTATE[sec].shown=PAGE;filt(sec);});
+ input.oninput=()=>{FSTATE[sec].q=input.value.trim().toLowerCase();FSTATE[sec].shown=PAGE;filt(sec);};});
+document.querySelectorAll('.morebtn').forEach(b=>b.onclick=()=>{
+ const sec=b.closest('.pager').dataset.sec;FSTATE[sec].shown+=PAGE;filt(sec);});
+// card detail toggle
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.togglebtn');if(!b)return;
+ const m=b.parentElement.querySelector('.more');if(!m)return;
+ m.hidden=!m.hidden;b.textContent=m.hidden?'详情':'收起';});
+// tabs (hash synced)
+const tabs=document.querySelectorAll('.tabs a');
+function showTab(id){if(id!=='ziyuan')id='yangmao';
+ document.querySelectorAll('section.tabpage').forEach(x=>x.classList.toggle('active',x.id===id));
+ tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));}
+tabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+ const id=a.getAttribute('href').slice(1);
+ if(location.hash==='#'+id)showTab(id);else location.hash=id;}));
+addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
+showTab(location.hash.slice(1));
+filt('yangmao');filt('ziyuan');
 // copy extract code
 document.addEventListener('click',e=>{
  const b=e.target.closest('.code');if(!b)return;
@@ -214,11 +245,8 @@ document.addEventListener('click',e=>{
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(b.dataset.code).then(done).catch(()=>{});
  else{const ta=document.createElement('textarea');ta.value=b.dataset.code;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(_){}ta.remove();}});
 // nav shrink + scroll spy
-const nav=document.querySelector('nav'),tabs=document.querySelectorAll('.tabs a');
-function onScroll(){nav.classList.toggle('scrolled',scrollY>24);
- let cur='yangmao';['yangmao','ziyuan'].forEach(id=>{
-  const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<180)cur=id;});
- tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));}
+const nav=document.querySelector('nav');
+function onScroll(){nav.classList.toggle('scrolled',scrollY>24);}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 // count-up stats
 document.querySelectorAll('[data-count]').forEach(el=>{
@@ -279,16 +307,18 @@ def build(offers, resources, today):
 <div class="stat"><b data-count="{dl_count}">0</b><span>可直接下载</span></div>
 </div></div></header>
 <main>
-<section id="yangmao">
+<section id="yangmao" class="tabpage active">
 <div class="sechead"><h2 class="sectitle">羊毛</h2><p class="sub">最新在前 · 官方链接直达 · 临期与绑卡一眼看清</p></div>
 <div class="controls" data-sec="yangmao">{chips}<span class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" placeholder="搜索活动、厂商…"></span></div>
-<div class="grid">{"".join(offer_card(o, today) for o in good) or '<p class="empty">暂无有效活动。</p>'}</div>
+<div class="grid" id="grid-yangmao">{"".join(offer_card(o, today) for o in good) or '<p class="empty">暂无有效活动。</p>'}</div>
+<div class="pager" data-sec="yangmao"><span class="count"></span><button class="morebtn" type="button">加载更多</button></div>
 {warn_html}{exp_html}
 </section>
-<section id="ziyuan">
+<section id="ziyuan" class="tabpage">
 <div class="sechead"><h2 class="sectitle">资源</h2><p class="sub">原创与开源 / 官方免费干货包 · 夸克网盘下载 · 提取码点一下复制</p></div>
 <div class="controls" data-sec="ziyuan">{rchips}<span class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" placeholder="搜索资源、标签…"></span></div>
-<div class="grid">{"".join(resource_card(r) for r in resources) or '<p class="empty">暂无资源。</p>'}</div>
+<div class="grid" id="grid-ziyuan">{"".join(resource_card(r) for r in resources) or '<p class="empty">暂无资源。</p>'}</div>
+<div class="pager" data-sec="ziyuan"><span class="count"></span><button class="morebtn" type="button">加载更多</button></div>
 </section>
 </main>
 <footer>
