@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>见山资源站 · 后台</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--blue:#0071e3;--green:#248a3d;--red:#d70015;--orange:#b25e00;--chip:#f5f5f7;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.12)}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#f5f5f7;--mut:#a1a1a6;--line:rgba(255,255,255,.12);--chip:#2c2c2e;--green:#30d158;--red:#ff6961;--orange:#ff9f0a;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+.navin{max-width:1120px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:14px}
+.logo{font-weight:700;font-size:17px}.navin .sp{flex:1}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--blue);color:#fff;font:inherit;font-size:14px;font-weight:600;padding:7px 16px;border-radius:999px;text-decoration:none}
+.btn.ghost{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+main{max-width:1120px;margin:0 auto;padding:26px 22px 56px}
+h1{font-size:30px;margin:0 0 4px;letter-spacing:-.02em}.sub{color:var(--mut);font-size:13.5px;margin:0 0 22px}
+h2{font-size:19px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--mut);font-size:13.5px}
+.statnum{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.statlab{color:var(--mut);font-size:13px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mut);margin-right:8px;vertical-align:1px}
+.dot.ok{background:var(--green)}.dot.bad{background:var(--red)}.dot.wait{background:var(--orange)}
+.healthrow{display:flex;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.healthrow:last-child{border-bottom:0}.healthrow .ms{margin-left:auto;color:var(--mut);font-variant-numeric:tabular-nums}
+.bar-row{display:grid;grid-template-columns:84px 1fr 36px;align-items:center;gap:10px;font-size:13.5px;padding:4px 0}
+.bar{height:8px;border-radius:99px;background:var(--chip);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:10px;align-items:baseline}
+ul.list li:last-child{border-bottom:0}
+ul.list .when{margin-left:auto;color:var(--mut);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--mut);white-space:nowrap}
+.badge.warn{color:var(--red)}.badge.soon{color:var(--orange)}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.empty{color:var(--mut);font-size:14px;padding:8px 0}
+#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px}
+#gate .box{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:30px;width:min(360px,100%);text-align:center}
+#gate input{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);margin:14px 0 10px;text-align:center}
+#gate .err{color:var(--red);font-size:13px;min-height:20px;margin:0}
+.note{font-size:13px;color:var(--mut);margin-top:10px;line-height:1.7}
+</style></head><body>
+
+<div id="gate"><div class="box">
+<div style="font-weight:700;font-size:18px">见山资源站 · 后台</div>
+<p class="note">输入口令查看站点状态</p>
+<input id="pw" type="password" placeholder="口令" autocomplete="current-password">
+<button class="btn" id="enter" style="width:100%">进入</button>
+<p class="err" id="pwerr"></p>
+</div></div>
+
+<nav><div class="navin"><span class="logo">见山资源站 · 后台</span><span class="sp"></span>
+<button class="btn ghost" id="refresh">刷新数据</button>
+<a class="btn" href="https://jakhub.eu.cc/" target="_blank" rel="noopener">打开站点</a></div></nav>
+
+<main>
+<h1>站点状态</h1>
+<p class="sub" id="updated">正在加载…</p>
+
+<h2>健康检测</h2>
+<div class="card" id="health"><div class="empty">检测中…</div></div>
+
+<h2>内容统计</h2>
+<div class="grid" id="stats"></div>
+
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>羊毛分类分布</h3><div id="offercats"></div></div>
+<div class="card"><h3>资源分类分布</h3><div id="rescats"></div></div>
+</div>
+
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>最近 7 天新增羊毛</h3><ul class="list" id="recent"></ul></div>
+<div class="card"><h3>7 天内临期</h3><ul class="list" id="soon"></ul></div>
+</div>
+
+<h2>访问统计</h2>
+<div class="card">
+<h3>真实访问数据在 Cloudflare 后台</h3>
+<p>本站用 Cloudflare Web Analytics 统计访问人数、页面浏览、来源与设备。数据只在 Cloudflare 账号后台查看，本页不展示、也拿不到真实数字。</p>
+<p style="margin-top:14px"><a class="btn" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">去 Cloudflare 看访问数据</a></p>
+<p class="note">路径：登录后 Analytics &amp; Logs → Web Analytics → jakhub.eu.cc。</p>
+</div>
+
+<h2>快捷入口</h2>
+<div class="grid">
+<div class="card"><h3>Cloudflare 后台</h3><p>DNS、Pages 部署、Web Analytics 访问统计都在这里。</p><p style="margin-top:12px"><a class="btn ghost" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">打开</a></p></div>
+<div class="card"><h3>Google Search Console</h3><p>搜索收录、sitemap 状态与搜索流量。</p><p style="margin-top:12px"><a class="btn ghost" href="https://search.google.com/search-console" target="_blank" rel="noopener">打开</a></p></div>
+<div class="card"><h3>GitHub 仓库</h3><p>Jiahyemail/jakhub-site，站点源码与数据，推送后 Pages 自动部署。</p><p style="margin-top:12px"><a class="btn ghost" href="https://github.com/Jiahyemail/jakhub-site" target="_blank" rel="noopener">打开</a></p></div>
+<div class="card"><h3>公开站</h3><p>jakhub.eu.cc，羊毛与资源对外页面。</p><p style="margin-top:12px"><a class="btn ghost" href="https://jakhub.eu.cc/" target="_blank" rel="noopener">打开</a></p></div>
+<div class="card"><h3>内容管理</h3><p>羊毛与资源在 Muse 里的「羊毛工作台」「资源站」维护，每 6 小时自动同步到公开站，本页只看状态不改内容。</p></div>
+</div>
+
+<p class="note" style="margin-top:28px">本页为站长自用状态页，已设置 noindex 不被搜索引擎收录。口令只是简单遮挡，真数据（访问统计、账号）不在本页。</p>
+</main>
+
+<script>
+var PASS='jakhub-admin-2026';
+var gate=document.getElementById('gate');
+function unlock(){gate.style.display='none';load();}
+if(sessionStorage.getItem('jakhub-admin')==='1'){unlock();}
+function tryEnter(){
+  if(document.getElementById('pw').value===PASS){sessionStorage.setItem('jakhub-admin','1');unlock();}
+  else{document.getElementById('pwerr').textContent='口令不对';}
+}
+document.getElementById('enter').onclick=tryEnter;
+document.getElementById('pw').addEventListener('keydown',function(e){if(e.key==='Enter')tryEnter();});
+document.getElementById('refresh').onclick=function(){load();};
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fetchJson(name){
+  return fetch(name+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+  .catch(function(){return fetch('https://jakhub.eu.cc/'+name+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});});
+}
+function checkHealth(){
+  var targets=[['首页','/'],['sitemap.xml','/sitemap.xml'],['robots.txt','/robots.txt'],['offers.json','/offers.json'],['resources.json','/resources.json']];
+  var box=document.getElementById('health');
+  box.innerHTML=targets.map(function(t,i){return '<div class="healthrow"><span class="dot wait" id="dot'+i+'"></span>'+esc(t[0])+'<span class="ms" id="ms'+i+'">检测中…</span></div>';}).join('');
+  targets.forEach(function(t,i){
+    var t0=performance.now();
+    fetch(t[1]+'?t='+Date.now(),{cache:'no-store'}).then(function(r){
+      var ms=Math.round(performance.now()-t0);
+      document.getElementById('dot'+i).className='dot '+(r.ok?'ok':'bad');
+      document.getElementById('ms'+i).textContent=r.status+' · '+ms+' ms';
+    }).catch(function(){
+      document.getElementById('dot'+i).className='dot bad';
+      document.getElementById('ms'+i).textContent='请求失败';
+    });
+  });
+}
+function isWarn(o){return (o.name||'').indexOf('⚠')>=0||o.verifiedAt==='待直核';}
+function daysBetween(a,b){return Math.round((b-a)/86400000);}
+function parseDate(s){if(!s)return null;var m=String(s).match(/(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
+function bars(el,counts){
+  var keys=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];});
+  var max=Math.max.apply(null,keys.map(function(k){return counts[k];}).concat([1]));
+  el.innerHTML=keys.length?keys.map(function(k){
+    return '<div class="bar-row"><span>'+esc(k)+'</span><span class="bar"><i style="width:'+Math.round(counts[k]/max*100)+'%"></i></span><span>'+counts[k]+'</span></div>';
+  }).join(''):'<div class="empty">暂无数据</div>';
+}
+var CAT={ai:'AI',server:'服务器',domain:'域名',life:'生活'};
+function load(){
+  checkHealth();
+  Promise.all([fetchJson('offers.json'),fetchJson('resources.json')]).then(function(res){
+    var offers=(res[0].offers||res[0]||[]).filter(function(o){return !o.dismissed;});
+    var resources=res[1].resources||res[1]||[];
+    var live=offers.filter(function(o){return o.displayStatus!=='expired';});
+    var good=live.filter(function(o){return !isWarn(o);});
+    var warn=live.filter(isWarn);
+    var expired=offers.filter(function(o){return o.displayStatus==='expired';});
+    var withLink=resources.filter(function(r){return (r.driveUrl||'').trim();});
+    var today=new Date();today.setHours(0,0,0,0);
+    var recent=offers.filter(function(o){var d=parseDate(o.discoveredAt);return d&&daysBetween(d,today)>=0&&daysBetween(d,today)<=7;})
+      .sort(function(a,b){return (b.discoveredAt||'').localeCompare(a.discoveredAt||'');});
+    var soon=live.filter(function(o){var d=parseDate(o.deadline);return d&&daysBetween(today,d)>=0&&daysBetween(today,d)<=7;})
+      .sort(function(a,b){return (a.deadline||'').localeCompare(b.deadline||'');});
+
+    var cards=[
+      [good.length,'有效羊毛（公开站展示）'],[warn.length,'警示 / 待核'],[expired.length,'已过期（不展示）'],
+      [withLink.length,'资源可下载'],[resources.length-withLink.length,'资源待上传（不展示）'],[recent.length,'近 7 天新增羊毛']
+    ];
+    document.getElementById('stats').innerHTML=cards.map(function(c){
+      return '<div class="card"><div class="statnum">'+c[0]+'</div><div class="statlab">'+esc(c[1])+'</div></div>';
+    }).join('');
+
+    var oc={},rc={};
+    live.forEach(function(o){var k=CAT[o.category]||o.category||'其他';oc[k]=(oc[k]||0)+1;});
+    resources.forEach(function(r){var k=r.category||'其他';rc[k]=(rc[k]||0)+1;});
+    bars(document.getElementById('offercats'),oc);
+    bars(document.getElementById('rescats'),rc);
+
+    document.getElementById('recent').innerHTML=recent.length?recent.slice(0,15).map(function(o){
+      return '<li><span>'+esc(o.name)+'</span>'+(isWarn(o)?'<span class="badge warn">待核</span>':'')+'<span class="when">'+esc(o.discoveredAt||'')+'</span></li>';
+    }).join(''):'<li class="empty">近 7 天无新增</li>';
+
+    document.getElementById('soon').innerHTML=soon.length?soon.map(function(o){
+      var d=parseDate(o.deadline),left=daysBetween(today,d);
+      return '<li><span>'+esc(o.name)+'</span><span class="badge soon">'+(left===0?'今天截止':left+' 天后截止')+'</span><span class="when">'+esc(o.deadline)+'</span></li>';
+    }).join(''):'<li class="empty">7 天内无临期活动</li>';
+
+    document.getElementById('updated').textContent='数据加载于 '+new Date().toLocaleString('zh-CN',{hour12:false})+' · 羊毛共 '+offers.length+' 条 · 资源共 '+resources.length+' 条';
+  }).catch(function(e){
+    document.getElementById('updated').textContent='数据加载失败（'+e.message+'）。本页需部署到 jakhub.eu.cc 后打开，本地直接打开文件读不到数据。';
+  });
+}
+</script>
+</body></html>
