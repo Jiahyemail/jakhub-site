@@ -1,4 +1,5 @@
 {
+ "nextUpdate": "明天 09:00",
  "resources": [
   {
    "category": "提示词",
@@ -143,6 +144,119 @@
    ],
    "title": "AI Agent 与 RAG 学习路线包：8周计划+开源项目清单",
    "updatedAt": "2026-12-26T02:09:52.237Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "效率模板",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "",
+   "extractCode": "",
+   "featured": true,
+   "id": 36,
+   "license": "原创",
+   "links": [
+    {
+     "label": "SCNet计费说明",
+     "url": "https://www.scnet.cn/help/docs/mainsite/maas/tutorial/billing.html"
+    }
+   ],
+   "notes": "2026-12-28新增干货包；待夸克同步。",
+   "sizeFormat": "10个模板 · 每模板含输入示例与检查清单",
+   "source": "站长原创整理",
+   "status": "published",
+   "tagline": "不用学提示词工程，复制模板填空就能用，每个都带检查清单防翻车。",
+   "tags": [
+    "提示词模板",
+    "工作流",
+    "会议纪要",
+    "周报",
+    "表格清洗"
+   ],
+   "title": "普通人AI工作流干货包：10个能直接套用的自动化模板",
+   "updatedAt": "2026-12-28T07:26:27.882Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "羊毛教程",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "",
+   "extractCode": "",
+   "featured": true,
+   "id": 34,
+   "license": "原创整理；规则以各平台官方计费说明为准",
+   "links": [
+    {
+     "label": "SCNet 计费说明",
+     "url": "https://www.scnet.cn/help/docs/mainsite/maas/tutorial/billing.html"
+    },
+    {
+     "label": "Render 免费档",
+     "url": "https://render.com/docs/free"
+    },
+    {
+     "label": "Google Cloud 试用FAQ",
+     "url": "https://cloud.google.com/signup-faqs"
+    },
+    {
+     "label": "AWS Free Tier",
+     "url": "https://aws.amazon.com/free/"
+    }
+   ],
+   "notes": "2026-12-28新增干货包；待夸克同步。",
+   "sizeFormat": "三种用完类型对照 · 设置清单 · 额度台账模板",
+   "source": "SCNet/Render/Google Cloud/AWS官方文档（2026-12-28核实）",
+   "status": "published",
+   "tagline": "额度用完是停用还是扣钱，各家不一样——领之前先把这张清单做完。",
+   "tags": [
+    "免费额度",
+    "防扣费",
+    "消费上限",
+    "自动续费",
+    "台账"
+   ],
+   "title": "免费AI额度防扣费实战包：领了额度不花钱的完整设置清单",
+   "updatedAt": "2026-12-28T07:26:21.794Z",
+   "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "工具",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "",
+   "extractCode": "",
+   "featured": true,
+   "id": 33,
+   "license": "原创整理；域名与托管为官方免费活动",
+   "links": [
+    {
+     "label": "GNAME.eu.cc 免费活动",
+     "url": "https://m.auth.gname.com/zhcn/tld-eu-cc.html"
+    },
+    {
+     "label": "Cloudflare Pages 自定义域名",
+     "url": "https://developers.cloudflare.com/pages/configuration/custom-domains/"
+    },
+    {
+     "label": "Cloudflare Pages 限额",
+     "url": "https://developers.cloudflare.com/pages/platform/limits"
+    }
+   ],
+   "notes": "2026-12-28新增干货包；待夸克同步。",
+   "sizeFormat": "全流程7步 · 附域名台账/上线检查表/重定向表",
+   "source": "GNAME官方活动页、Cloudflare Pages官方文档（2026-12-28核实）",
+   "status": "published",
+   "tagline": "不花一分钱，把个人站从域名到上线跑通一遍，含续费与缓存避坑。",
+   "tags": [
+    "免费域名",
+    "Cloudflare Pages",
+    "GitHub",
+    "HTTPS",
+    "301"
+   ],
+   "title": "0元建站全流程实战包：免费域名 + Cloudflare Pages + HTTPS 自动部署",
+   "updatedAt": "2026-12-28T07:26:18.859Z",
    "verifiedAt": "2026-12-28"
   },
   {
@@ -780,8 +894,50 @@
    "title": "合法免费影视与纪录片渠道清单",
    "updatedAt": "2026-12-26T02:01:50.683Z",
    "verifiedAt": "2026-12-25"
+  },
+  {
+   "category": "工具",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "",
+   "extractCode": "",
+   "featured": false,
+   "id": 35,
+   "license": "原创整理；规则以四家官方页为准",
+   "links": [
+    {
+     "label": "Oracle Always Free",
+     "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm"
+    },
+    {
+     "label": "AWS Free Tier",
+     "url": "https://aws.amazon.com/free/"
+    },
+    {
+     "label": "Azure 免费账户",
+     "url": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account-c"
+    },
+    {
+     "label": "Google Cloud 试用FAQ",
+     "url": "https://cloud.google.com/signup-faqs"
+    }
+   ],
+   "notes": "2026-12-28新增干货包；待夸克同步。",
+   "sizeFormat": "四家对照表 · 选型决策表 · 注册后10分钟清单",
+   "source": "Oracle/AWS/Azure/GCP官方免费页（2026-12-28核实）",
+   "status": "published",
+   "tagline": "四家免费服务器谁能长期跑、谁只是试用，一张表对照清楚再注册。",
+   "tags": [
+    "Oracle Always Free",
+    "AWS",
+    "Azure",
+    "GCP",
+    "闲置回收"
+   ],
+   "title": "免费服务器长期白嫖避坑手册：Oracle / AWS / Azure / GCP 回收与扣费规则对照",
+   "updatedAt": "2026-12-28T07:26:25.148Z",
+   "verifiedAt": "2026-12-28"
   }
  ],
- "today": "2026-12-28",
- "nextUpdate": "明天 09:00"
+ "today": "2026-12-28"
 }
