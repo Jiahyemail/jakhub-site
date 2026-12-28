@@ -282,6 +282,7 @@ def build(offers, resources, today):
 <div class="controls" data-sec="ziyuan">{rchips}<span class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" placeholder="搜索资源、标签…"></span></div>
 <div class="grid">{"".join(resource_card(r) for r in resources) or '<p class="empty">暂无资源。</p>'}</div>
 </section>
+<section id="contact" style="max-width:1120px;margin:8px auto 0;padding:0 22px"><div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center;background:var(--card,#fff);border:1px solid var(--line);border-radius:20px;padding:24px"><img src="wechat-qr.jpg" alt="站长微信二维码" width="150" height="150" style="border-radius:14px;object-fit:cover" loading="lazy"><div style="flex:1;min-width:240px"><h2 class="sectitle" style="margin:0 0 8px">站长 Jak</h2><p class="sub" style="margin:0;line-height:1.8">见山资源站站长，长期整理免费 AI 额度、免费服务器/域名与生活类真白嫖活动，资源只上原创、开源与官方免费干货，每条都核实官方页面再发布。想交流 AI 工具用法、羊毛领取、建站与资源需求，扫码加微信聊；有想看的干货主题也可以直接告诉我，下期安排。</p></div></div></section>
 </main>
 <footer>
 <p>更新时间：{now}（Asia/Shanghai），自动更新。活动信息以官方页面为准，领取前请核对截止、绑卡与自动续费条款。</p>
