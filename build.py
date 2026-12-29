@@ -84,9 +84,14 @@ def resource_card(r):
 <h3>{esc(r.get("title"))}</h3><p class="sum">{esc(r.get("tagline"))}</p>
 <div class="more" hidden><p class="meta">{esc(r.get("sizeFormat"))}{" · 更新 " + esc(upd) if upd else ""}{" · " + esc(r.get("license")) if r.get("license") else ""}</p><div class="tags">{tags}</div></div><button class="togglebtn" type="button">详情</button><div class="dlrow">{dl}</div></article>'''
 
+def github_slug(g):
+    if g.get("slug"): return re.sub(r"[^a-z0-9-]", "-", str(g["slug"]).lower()).strip("-")
+    return re.sub(r"[^a-z0-9]+", "-", (g.get("repo") or "project").lower()).strip("-")
+
 def github_card(g):
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in (g.get("tags") or []))
     url = esc(g.get("repoUrl") or "")
+    detail = f"github/{github_slug(g)}.html"
     title = esc(g.get("title"))
     stars = g.get("stars")
     star_s = f"★ {stars:,}" if isinstance(stars,int) else (f"★ {esc(stars)}" if stars else "")
@@ -95,9 +100,93 @@ def github_card(g):
     cover = f'<img src="{esc(g["cover"])}" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-bottom:10px;aspect-ratio:16/9;object-fit:cover">' if g.get("cover") else ""
     return f'''<article class="card" data-cat="all" data-search="{search}">{cover}
 <div class="chead"><span class="cat">GitHub精选</span><span class="prov">{esc(g.get("repo"))}</span></div>
-<h3><a href="{url}" target="_blank" rel="noopener" data-track="github" data-track-name="{title}">{title}</a></h3><p class="sum">{esc(g.get("summary"))}</p>
+<h3><a href="{detail}" data-track="github" data-track-name="{title}">{title}</a></h3><p class="sum">{esc(g.get("summary"))}</p>
 <p class="meta">{meta}</p><div class="tags">{tags}</div>
-<div class="dlrow"><a class="dl" href="{url}" target="_blank" rel="noopener" data-track="github" data-track-name="{title}">去 GitHub 看 ↗</a></div></article>'''
+<div class="dlrow"><a class="dl" href="{detail}" data-track="github" data-track-name="{title}">看详情</a><a class="src" href="{url}" target="_blank" rel="noopener" data-track="github-official" data-track-name="{title}">GitHub 仓库 ↗</a></div></article>'''
+
+
+DETAIL_CSS = """
+.wrap{max-width:820px;margin:auto;padding:28px 22px 8px}
+.crumb{font-size:13.5px;color:var(--mut);margin:0 0 14px}.crumb a{color:var(--blue);text-decoration:none}
+article.post{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:30px 34px}
+article.post h1{font-size:27px;line-height:1.35;margin:10px 0 12px}
+.postmeta{color:var(--mut);font-size:13.5px;margin:0 0 18px}
+article.post h2{font-size:18px;margin:26px 0 8px;letter-spacing:-.01em}
+article.post p{margin:0 0 12px;font-size:15.5px;line-height:1.75}
+article.post ul{margin:0 0 12px;padding-left:20px}article.post li{margin:6px 0;font-size:15.5px;line-height:1.7}
+.ctarow{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 6px}
+.related{margin-top:22px}.related h2{font-size:18px;margin:0 0 12px}
+@media(max-width:640px){article.post{padding:22px 18px}article.post h1{font-size:23px}.wrap{padding:20px 14px 8px}}
+"""
+
+def github_detail(g, all_github):
+    slug = github_slug(g)
+    title = esc(g.get("title")); repo = esc(g.get("repo")); url = esc(g.get("repoUrl") or "")
+    desc = esc((g.get("summary") or "")[:150])
+    canonical = f"https://jakhub.eu.cc/github/{slug}.html"
+    stars = g.get("stars")
+    star_s = f"★ {stars:,}" if isinstance(stars, int) else (f"★ {esc(stars)}" if stars else "")
+    meta = " · ".join(x for x in [repo, star_s, esc(g.get("language")), esc(g.get("license")), esc(g.get("date"))] if x)
+    tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in (g.get("tags") or []))
+    feats = "".join(f"<li>{esc(f)}</li>" for f in (g.get("features") or []))
+    pain = esc(g.get("pain") or g.get("summary") or "")
+    audience = esc(g.get("audience") or "对 AI 实用开源项目感兴趣的人")
+    caution = esc(g.get("caution") or "使用前请核对仓库许可证与最新说明。")
+    cover = f'<img src="{esc(g["cover"])}" alt="" style="width:100%;border-radius:14px;margin:6px 0 16px;aspect-ratio:16/9;object-fit:cover">' if g.get("cover") else ""
+    related = [x for x in all_github if github_slug(x) != slug][:3]
+    rel_html = ""
+    if related:
+        rel_html = '<div class="related"><h2>更多 GitHub 精选</h2><div class="grid">' + "".join(github_card(x).replace('href="github/', 'href="') for x in related) + "</div></div>"
+    ld = json.dumps({"@context":"https://schema.org","@type":"Article","headline":g.get("title") or "","description":g.get("summary") or "","datePublished":g.get("date") or "","inLanguage":"zh-CN","mainEntityOfPage":canonical,"publisher":{"@type":"Organization","name":"见山资源站"}}, ensure_ascii=False)
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · 见山资源站 GitHub精选</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="article"><meta property="og:site_name" content="见山资源站">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{ld}</script>
+<style>{CSS}{DETAIL_CSS}</style></head><body>
+<nav><div class="navin"><span class="logo">见山资源站</span>
+<div class="tabs"><a href="../#yangmao">羊毛</a><a href="../#ziyuan">资源</a><a href="../#github" class="on">GitHub精选</a></div></div></nav>
+<div class="wrap">
+<p class="crumb"><a href="../#github">每日 GitHub 精选</a> / {repo}</p>
+<article class="post">
+<span class="cat">GitHub精选</span>
+<h1>{title}</h1>
+<p class="postmeta">{meta}</p>
+{cover}
+<p>{esc(g.get("summary"))}</p>
+<h2>解决什么问题</h2><p>{pain}</p>
+<h2>特点清单</h2><ul>{feats or "<li>详见仓库 README</li>"}</ul>
+<h2>适合谁</h2><p>{audience}</p>
+<h2>许可证与注意</h2><p>许可证：{esc(g.get("license") or "以仓库为准")}。{caution}</p>
+<div class="tags">{tags}</div>
+<div class="ctarow"><a class="dl" href="{url}" target="_blank" rel="noopener" data-track="github-official" data-track-name="{title}">去 GitHub 官方仓库 ↗</a>
+<a class="src" href="../#github" style="align-self:center">← 回精选列表</a></div>
+</article>
+{rel_html}
+</div>
+<footer><p>见山资源站每日精选 AI 实用开源项目，stars / 许可证 / 活跃度经核实后上架；项目介绍为站长改写，详情以仓库 README 为准。</p>
+<p class="domain">jakhub.eu.cc · 见山资源站</p></footer>
+<div id="floatcontact" style="position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:60;width:224px;background:var(--card,#fff);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -16px rgba(0,0,0,.28);padding:14px;text-align:center">
+<div style="font-weight:700;font-size:17px;margin-bottom:4px">站长 Jak</div>
+<div style="font-size:13px;color:var(--mut);line-height:1.55;margin-bottom:10px">免费AI/服务器/域名羊毛与干货资源，每日核实更新。交流与需求扫码加微信</div>
+<img data-track="qr" data-track-name="站长微信二维码" src="../wechat-qr.jpg" alt="站长微信二维码" width="196" height="196" style="border-radius:12px;object-fit:cover" loading="lazy">
+<button id="floatclose" aria-label="关闭" style="position:absolute;top:6px;right:8px;border:0;background:transparent;color:var(--mut);font-size:16px;cursor:pointer;line-height:1">×</button>
+</div>
+<style>@media(max-width:900px){{#floatcontact{{top:auto;bottom:16px;right:14px;transform:none;width:118px;padding:10px}}#floatcontact img{{width:98px;height:98px}}}}</style>
+<script>document.getElementById('floatclose').onclick=function(){{document.getElementById('floatcontact').style.display='none'}};</script>
+</body></html>"""
+
+def sitemap_xml(github, today):
+    urls = [("https://jakhub.eu.cc/", today, "daily", "1.0")]
+    for g in sorted(github, key=lambda x: x.get("date") or "", reverse=True):
+        urls.append((f"https://jakhub.eu.cc/github/{github_slug(g)}.html", g.get("date") or today, "weekly", "0.8"))
+    body = "".join(f"<url><loc>{esc(u)}</loc><lastmod>{esc(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>" for u, d, c, pr in urls)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>\n"
 
 CSS = """
 :root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--blue:#0071e3;--blue2:#0060c9;--chip:#fff;--soft:#f2f2f7;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.12);--shadow-h:0 2px 4px rgba(0,0,0,.05),0 18px 36px -14px rgba(0,0,0,.20);--nav:rgba(251,251,253,.72);--warnbg:#fff6f5;--radius:20px}
@@ -417,6 +506,11 @@ def main():
     out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html_doc, encoding="utf-8")
     (out.parent / "_headers").write_text(HEADERS, encoding="utf-8")
+    gh_sorted = sorted(github, key=lambda g: g.get("date") or "", reverse=True)
+    gh_dir = out.parent / "github"; gh_dir.mkdir(parents=True, exist_ok=True)
+    for g in gh_sorted:
+        (gh_dir / f"{github_slug(g)}.html").write_text(minify(github_detail(g, gh_sorted)), encoding="utf-8")
+    (out.parent / "sitemap.xml").write_text(sitemap_xml(gh_sorted, today), encoding="utf-8")
     print(json.dumps({"out": str(out), "bytes": out.stat().st_size, **stats}, ensure_ascii=False))
 
 if __name__ == "__main__":

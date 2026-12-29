@@ -1,1 +1,122 @@
-{"github":[{"date":"2026-12-29","language":"TypeScript","license":"MIT","repo":"yikart/AiToEarn","repoUrl":"https://github.com/yikart/AiToEarn","stars":31350,"summary":"AI Agent 做内容营销：生成图文/视频并分发到抖音、小红书、TikTok、YouTube 等平台，还能接商家任务。自动发布须遵守各平台规则。","tags":["AI副业","内容营销","多平台分发"],"title":"AI 写图文剪视频还自动分发 14 个平台，3.1 万星的 AiToEarn 开源了"},{"date":"2026-12-29","language":"MDX","license":"以仓库为准","repo":"f/prompts.chat","repoUrl":"https://github.com/f/prompts.chat","stars":181736,"summary":"原 Awesome ChatGPT Prompts，社区共建的提示词发现与收藏站，免费开源可自部署。许可证以仓库 LICENSE 为准。","tags":["提示词","自托管"],"title":"18 万星的提示词库 prompts.chat，可自托管、隐私自己掌控"},{"date":"2026-12-29","language":"","license":"MIT","repo":"museaigen/awesome-muse-prompts","repoUrl":"https://github.com/museaigen/awesome-muse-prompts","stars":2359,"summary":"awesome-muse-prompts：精选 Muse 图片/视频提示词，附视觉预览、来源与 JSON 数据集，可一键在线生成。","tags":["Muse","AI视频","提示词"],"title":"Muse 真人视频提示词有人整理成库了，带效果预览和结构化数据"},{"date":"2026-12-29","language":"","license":"MIT","repo":"wenyachen/ai-wedding-photo-skill","repoUrl":"https://github.com/wenyachen/ai-wedding-photo-skill","stars":532,"summary":"开源 Skill 把婚纱照出图做成 SOP：9 种精选风格、分镜与多模型提示词适配，支持 Codex 直接生图。商用注意模型与肖像合规。","tags":["Skill","AI绘图","婚纱照"],"title":"AI 婚纱照 Skill：9 种风格导演式分镜，出图不再碰运气"},{"date":"2026-12-29","language":"Python","license":"MIT","repo":"toki-plus/ai-video-workflow","repoUrl":"https://github.com/toki-plus/ai-video-workflow","stars":122,"summary":"集提示词、文生图、图生视频、文生音乐与合成为一体，适合想自己搭 AI 视频流水线的人参考。模型调用可能收费。","tags":["AI视频","工作流"],"title":"提示词到成片一条龙：开源 AI 视频工作流桌面原型"}]}
+{
+ "github": [
+  {
+   "date": "2026-12-29",
+   "language": "TypeScript",
+   "license": "MIT",
+   "repo": "yikart/AiToEarn",
+   "repoUrl": "https://github.com/yikart/AiToEarn",
+   "stars": 31350,
+   "summary": "AI Agent 做内容营销：生成图文/视频并分发到抖音、小红书、TikTok、YouTube 等平台，还能接商家任务。自动发布须遵守各平台规则。",
+   "tags": [
+    "AI副业",
+    "内容营销",
+    "多平台分发"
+   ],
+   "title": "AI 写图文剪视频还自动分发 14 个平台，3.1 万星的 AiToEarn 开源了",
+   "slug": "aitoearn",
+   "pain": "做自媒体最耗时间的不是想选题，而是同一条内容要改尺寸、改文案、逐个平台登录发布。AiToEarn 把生成和分发串成一条流水线，适合想验证多平台打法的人先拿它跑通流程。",
+   "features": [
+    "AI 生成图文与视频内容，并按平台分发到抖音、小红书、TikTok、YouTube 等渠道",
+    "带商家任务对接思路，内容生产和接单在同一套系统里",
+    "TypeScript 开源项目，MIT 许可证，可自部署二次开发"
+   ],
+   "audience": "自媒体运营、副业探索者、想研究内容自动化 Agent 的开发者",
+   "caution": "自动发布必须遵守各平台规则，频率与内容质量自己把控；接单收益不作任何承诺。"
+  },
+  {
+   "date": "2026-12-29",
+   "language": "MDX",
+   "license": "以仓库为准",
+   "repo": "f/prompts.chat",
+   "repoUrl": "https://github.com/f/prompts.chat",
+   "stars": 181736,
+   "summary": "原 Awesome ChatGPT Prompts，社区共建的提示词发现与收藏站，免费开源可自部署。许可证以仓库 LICENSE 为准。",
+   "tags": [
+    "提示词",
+    "自托管"
+   ],
+   "title": "18 万星的提示词库 prompts.chat，可自托管、隐私自己掌控",
+   "slug": "prompts-chat",
+   "pain": "提示词散落在收藏夹和聊天记录里，用时找不到、找到也不知道哪个版本好用。prompts.chat 把社区共建的提示词做成可检索、可收藏的站点，还能自托管，数据不用交到别人手里。",
+   "features": [
+    "海量社区提示词按场景检索，覆盖写作、编程、营销等常用任务",
+    "开源可自部署，隐私与数据自己掌控",
+    "前身是知名的 Awesome ChatGPT Prompts，社区活跃度高"
+   ],
+   "audience": "经常用 AI 写作/编程的人、想搭团队内部提示词库的人",
+   "caution": "许可证以仓库 LICENSE 为准，商用前先核对；提示词效果因模型而异，需自行测试。"
+  },
+  {
+   "date": "2026-12-29",
+   "language": "",
+   "license": "MIT",
+   "repo": "museaigen/awesome-muse-prompts",
+   "repoUrl": "https://github.com/museaigen/awesome-muse-prompts",
+   "stars": 2359,
+   "summary": "awesome-muse-prompts：精选 Muse 图片/视频提示词，附视觉预览、来源与 JSON 数据集，可一键在线生成。",
+   "tags": [
+    "Muse",
+    "AI视频",
+    "提示词"
+   ],
+   "title": "Muse 真人视频提示词有人整理成库了，带效果预览和结构化数据",
+   "slug": "awesome-muse-prompts",
+   "pain": "AI 真人视频最费劲的是提示词反复试错，抽卡成本高。这个库把 Muse 图片/视频提示词按效果整理好，带预览图，先看效果再套用，少走弯路。",
+   "features": [
+    "精选 Muse 图片与视频提示词，附视觉效果预览",
+    "标注来源，并提供 JSON 结构化数据集方便二次利用",
+    "可配合在线生成工具一键试用"
+   ],
+   "audience": "做 AI 短视频、真人出镜类内容的人",
+   "caution": "生成内容注意肖像与平台合规；提示词为社区整理，效果以实际生成为准。"
+  },
+  {
+   "date": "2026-12-29",
+   "language": "",
+   "license": "MIT",
+   "repo": "wenyachen/ai-wedding-photo-skill",
+   "repoUrl": "https://github.com/wenyachen/ai-wedding-photo-skill",
+   "stars": 532,
+   "summary": "开源 Skill 把婚纱照出图做成 SOP：9 种精选风格、分镜与多模型提示词适配，支持 Codex 直接生图。商用注意模型与肖像合规。",
+   "tags": [
+    "Skill",
+    "AI绘图",
+    "婚纱照"
+   ],
+   "title": "AI 婚纱照 Skill：9 种风格导演式分镜，出图不再碰运气",
+   "slug": "ai-wedding-photo-skill",
+   "pain": "拍婚纱照前最怕风格定不下来，跟摄影师沟通半天还是各说各话。这个 Skill 把出图做成标准 SOP：先选风格、再按分镜生成，预览效果心里有数。",
+   "features": [
+    "9 种精选婚纱照风格，导演式分镜组织画面",
+    "多模型提示词适配，支持在 Codex 里直接生图",
+    "把碰运气出图变成可复用的标准流程"
+   ],
+   "audience": "备婚人群、摄影工作室做风格预览、AI 绘图玩家",
+   "caution": "商用注意所用模型条款与肖像合规；AI 预览不能替代正式拍摄。"
+  },
+  {
+   "date": "2026-12-29",
+   "language": "Python",
+   "license": "MIT",
+   "repo": "toki-plus/ai-video-workflow",
+   "repoUrl": "https://github.com/toki-plus/ai-video-workflow",
+   "stars": 122,
+   "summary": "集提示词、文生图、图生视频、文生音乐与合成为一体，适合想自己搭 AI 视频流水线的人参考。模型调用可能收费。",
+   "tags": [
+    "AI视频",
+    "工作流"
+   ],
+   "title": "提示词到成片一条龙：开源 AI 视频工作流桌面原型",
+   "slug": "ai-video-workflow",
+   "pain": "想自己搭 AI 视频流水线，工具却散在提示词、文生图、图生视频、配乐、合成各个环节。这个开源桌面原型把它们串到一起，适合拿来研究全流程怎么拼。",
+   "features": [
+    "提示词、文生图、图生视频、文生音乐与合成一体化",
+    "Python 开源，MIT 许可证，可改造成自己的流水线",
+    "桌面原型形态，适合学习与二次开发"
+   ],
+   "audience": "AI 视频创作者、想自建生成流水线的开发者",
+   "caution": "模型调用可能产生费用，先看清各服务计费；项目较新，稳定性自行评估。"
+  }
+ ]
+}
