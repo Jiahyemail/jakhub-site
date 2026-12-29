@@ -84,6 +84,21 @@ def resource_card(r):
 <h3>{esc(r.get("title"))}</h3><p class="sum">{esc(r.get("tagline"))}</p>
 <div class="more" hidden><p class="meta">{esc(r.get("sizeFormat"))}{" · 更新 " + esc(upd) if upd else ""}{" · " + esc(r.get("license")) if r.get("license") else ""}</p><div class="tags">{tags}</div></div><button class="togglebtn" type="button">详情</button><div class="dlrow">{dl}</div></article>'''
 
+def github_card(g):
+    tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in (g.get("tags") or []))
+    url = esc(g.get("repoUrl") or "")
+    title = esc(g.get("title"))
+    stars = g.get("stars")
+    star_s = f"★ {stars:,}" if isinstance(stars,int) else (f"★ {esc(stars)}" if stars else "")
+    meta = " · ".join(x for x in [star_s, esc(g.get("language")), esc(g.get("license")), esc(g.get("date"))] if x)
+    search = esc(" ".join([str(g.get(k) or "") for k in ("title","summary","language")] + list(g.get("tags") or [])).lower())
+    cover = f'<img src="{esc(g["cover"])}" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-bottom:10px;aspect-ratio:16/9;object-fit:cover">' if g.get("cover") else ""
+    return f'''<article class="card" data-cat="all" data-search="{search}">{cover}
+<div class="chead"><span class="cat">GitHub精选</span><span class="prov">{esc(g.get("repo"))}</span></div>
+<h3><a href="{url}" target="_blank" rel="noopener" data-track="github" data-track-name="{title}">{title}</a></h3><p class="sum">{esc(g.get("summary"))}</p>
+<p class="meta">{meta}</p><div class="tags">{tags}</div>
+<div class="dlrow"><a class="dl" href="{url}" target="_blank" rel="noopener" data-track="github" data-track-name="{title}">去 GitHub 看 ↗</a></div></article>'''
+
 CSS = """
 :root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mut:#6e6e73;--line:rgba(0,0,0,.08);--blue:#0071e3;--blue2:#0060c9;--chip:#fff;--soft:#f2f2f7;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.12);--shadow-h:0 2px 4px rgba(0,0,0,.05),0 18px 36px -14px rgba(0,0,0,.20);--nav:rgba(251,251,253,.72);--warnbg:#fff6f5;--radius:20px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -202,7 +217,7 @@ document.querySelectorAll('details.fold').forEach(d=>{
  d.addEventListener('toggle',()=>{if(d.open&&!d.dataset.rendered){d.dataset.rendered='1';
   const t=d.querySelector('template');if(t){d.querySelector('.foldbody').appendChild(t.content.cloneNode(true));watchReveals(d);const sec=d.closest('section').id;if(FSTATE[sec])filt(sec);}}});});
 // filtering + pagination (12 per batch)
-const PAGE=12,FSTATE={yangmao:{cat:'all',q:'',shown:PAGE},ziyuan:{cat:'all',q:'',shown:PAGE}};
+const PAGE=12,FSTATE={yangmao:{cat:'all',q:'',shown:PAGE},ziyuan:{cat:'all',q:'',shown:PAGE},github:{cat:'all',q:'',shown:PAGE}};
 function filt(sec){const st=FSTATE[sec];let total=0,vis=0;
  document.querySelectorAll('#grid-'+sec+' .card').forEach(c=>{
   const ok=(st.cat==='all'||c.dataset.cat===st.cat)&&(!st.q||c.dataset.search.includes(st.q));
@@ -229,7 +244,7 @@ document.addEventListener('click',e=>{
  m.hidden=!m.hidden;b.textContent=m.hidden?'详情':'收起';});
 // tabs (hash synced)
 const tabs=document.querySelectorAll('.tabs a');
-function showTab(id){if(id!=='ziyuan')id='yangmao';
+function showTab(id){if(id!=='ziyuan'&&id!=='github')id='yangmao';
  document.querySelectorAll('section.tabpage').forEach(x=>x.classList.toggle('active',x.id===id));
  tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));}
 tabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
@@ -237,7 +252,7 @@ tabs.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
  if(location.hash==='#'+id)showTab(id);else location.hash=id;}));
 addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
 showTab(location.hash.slice(1));
-filt('yangmao');filt('ziyuan');
+filt('yangmao');filt('ziyuan');filt('github');
 // copy extract code
 document.addEventListener('click',e=>{
  const b=e.target.closest('.code');if(!b)return;
@@ -265,7 +280,8 @@ document.querySelectorAll('[data-count]').forEach(el=>{
   el.textContent=Math.round(target*e);if(p<1)requestAnimationFrame(tick);})(t0);});
 """
 
-def build(offers, resources, today):
+def build(offers, resources, today, github=None):
+    github = github or []
     offers = [o for o in offers if not o.get("dismissed")]
     offers.sort(key=lambda o: (o.get("discoveredAt") or "", o.get("valueScore") or 0), reverse=True)
     live = [o for o in offers if o.get("displayStatus") != "expired"]
@@ -288,6 +304,8 @@ def build(offers, resources, today):
         warn_html = f'<details class="fold warnfold"><summary><span class="warnhead">警示 / 待核实</span><span class="badge warn">{len(warn)} 条</span></summary><div class="foldbody"><p class="foldnote">以下未核实到官方来源，仅作线索，领取前请自行核对官方页面，谨防过期与骗局。展开后加载。</p></div><template><div class="grid">' + "".join(offer_card(o, today) for o in warn) + "</div></template></details>"
     exp_html = ""
     exp_html = ''
+    github_sorted = sorted(github, key=lambda g: g.get("date") or "", reverse=True)
+    github = github_sorted
     return f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -303,7 +321,7 @@ def build(offers, resources, today):
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"见山资源站","url":"https://jakhub.eu.cc/","description":"每日核实的免费AI额度、服务器、域名与生活白嫖活动，以及干货资源包下载。","inLanguage":"zh-CN"}}</script>
 <style>{CSS}</style></head><body>
 <nav><div class="navin"><span class="logo">见山资源站</span>
-<div class="tabs"><a href="#yangmao" data-track="tab" data-track-name="羊毛">羊毛</a><a href="#ziyuan" data-track="tab" data-track-name="资源">资源</a></div></div></nav>
+<div class="tabs"><a href="#yangmao" data-track="tab" data-track-name="羊毛">羊毛</a><a href="#ziyuan" data-track="tab" data-track-name="资源">资源</a><a href="#github" data-track="tab" data-track-name="GitHub精选">GitHub精选</a></div></div></nav>
 <header class="hero"><div class="heroin">
 <p class="eyebrow">见山资源站 · 每日核实 · 自动更新</p>
 <h1>真免费，才上架。</h1>
@@ -328,6 +346,12 @@ def build(offers, resources, today):
 <div class="grid" id="grid-ziyuan">{"".join(resource_card(r) for r in resources) or '<p class="empty">暂无资源。</p>'}</div>
 <div class="pager" data-sec="ziyuan"><span class="count"></span><button class="morebtn" type="button">加载更多</button></div>
 </section>
+<section id="github" class="tabpage">
+<div class="sechead"><h2 class="sectitle">每日 GitHub 精选</h2><p class="sub">AI 实用开源项目 · 核实 stars / 许可证 / 活跃度 · 每日更新</p></div>
+<div class="controls" data-sec="github"><button class="chip on" data-cat="all">全部</button><span class="searchwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" placeholder="搜索项目、标签…"></span></div>
+<div class="grid" id="grid-github">{"".join(github_card(g) for g in github) or '<p class="empty">暂无精选。</p>'}</div>
+<div class="pager" data-sec="github"><span class="count"></span><button class="morebtn" type="button">加载更多</button></div>
+</section>
 </main>
 <footer>
 <p>更新时间：{now}（Asia/Shanghai），自动更新。活动信息以官方页面为准，领取前请核对截止、绑卡与自动续费条款。</p>
@@ -342,7 +366,7 @@ def build(offers, resources, today):
 </div>
 <style>@media(max-width:900px){{#floatcontact{{top:auto;bottom:16px;right:14px;transform:none;width:118px;padding:10px}}#floatcontact img{{width:98px;height:98px}}}}</style>
 <script>document.getElementById('floatclose').onclick=function(){{document.getElementById('floatcontact').style.display='none'}};</script>
-</body></html>""", {"good": len(good), "warn": len(warn), "expired": len(expired), "resources": len(resources)}
+</body></html>""", {"good": len(good), "warn": len(warn), "expired": len(expired), "resources": len(resources), "github": len(github)}
 
 def minify(doc):
     # 轻量 minify: 压缩 <style>/<script> 内空白与标签间空白，不动文本内容语义
@@ -381,12 +405,14 @@ def main():
     ap.add_argument("--demo", action="store_true")
     a = ap.parse_args()
     if a.demo:
-        offers, resources, today = DEMO_OFFERS, DEMO_RES, "2026-12-28"
+        offers, resources, today, github = DEMO_OFFERS, DEMO_RES, "2026-12-28", []
     else:
         offers, t1 = load(a.offers, "offers")
         resources, t2 = load(a.resources, "resources")
+        gh_path = Path(__file__).parent / "github.json"
+        github, _ = load(str(gh_path), "github") if gh_path.exists() else ([], None)
         today = t1 or t2 or datetime.now(TZ).date().isoformat()
-    html_doc, stats = build(offers, resources, today)
+    html_doc, stats = build(offers, resources, today, github)
     html_doc = minify(html_doc)
     out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html_doc, encoding="utf-8")
