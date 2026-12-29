@@ -1,5 +1,5 @@
 {
- "nextUpdate": "今天 09:00",
+ "nextUpdate": "明天 09:00",
  "resources": [
   {
    "category": "提示词",
@@ -70,7 +70,7 @@
    ],
    "title": "云厂商新人赠金全攻略 · 四家对比附防扣费清单",
    "updatedAt": "2026-12-26T02:09:07.413Z",
-   "verifiedAt": "2026-12-28"
+   "verifiedAt": "2026-12-29"
   },
   {
    "category": "效率模板",
@@ -147,41 +147,10 @@
    "verifiedAt": "2026-12-28"
   },
   {
-   "category": "效率模板",
-   "deadline": "",
-   "downloads": 0,
-   "driveUrl": "",
-   "extractCode": "",
-   "featured": true,
-   "id": 36,
-   "license": "原创",
-   "links": [
-    {
-     "label": "SCNet计费说明",
-     "url": "https://www.scnet.cn/help/docs/mainsite/maas/tutorial/billing.html"
-    }
-   ],
-   "notes": "2026-12-28新增干货包；待夸克同步。",
-   "sizeFormat": "10个模板 · 每模板含输入示例与检查清单",
-   "source": "站长原创整理",
-   "status": "published",
-   "tagline": "不用学提示词工程，复制模板填空就能用，每个都带检查清单防翻车。",
-   "tags": [
-    "提示词模板",
-    "工作流",
-    "会议纪要",
-    "周报",
-    "表格清洗"
-   ],
-   "title": "普通人AI工作流干货包：10个能直接套用的自动化模板",
-   "updatedAt": "2026-12-28T07:26:27.882Z",
-   "verifiedAt": "2026-12-28"
-  },
-  {
    "category": "羊毛教程",
    "deadline": "",
    "downloads": 0,
-   "driveUrl": "",
+   "driveUrl": "https://pan.quark.cn/s/e28d2de78658",
    "extractCode": "",
    "featured": true,
    "id": 34,
@@ -217,14 +186,14 @@
     "台账"
    ],
    "title": "免费AI额度防扣费实战包：领了额度不花钱的完整设置清单",
-   "updatedAt": "2026-12-28T07:26:21.794Z",
+   "updatedAt": "2026-12-29T02:01:36.369Z",
    "verifiedAt": "2026-12-28"
   },
   {
    "category": "工具",
    "deadline": "",
    "downloads": 0,
-   "driveUrl": "",
+   "driveUrl": "https://pan.quark.cn/s/eb3343640a29",
    "extractCode": "",
    "featured": true,
    "id": 33,
@@ -256,14 +225,81 @@
     "301"
    ],
    "title": "0元建站全流程实战包：免费域名 + Cloudflare Pages + HTTPS 自动部署",
-   "updatedAt": "2026-12-28T07:26:18.859Z",
+   "updatedAt": "2026-12-29T02:01:26.551Z",
+   "verifiedAt": "2026-12-29"
+  },
+  {
+   "category": "效率模板",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/3592c1fb7d52",
+   "extractCode": "",
+   "featured": true,
+   "id": 36,
+   "license": "原创",
+   "links": [
+    {
+     "label": "SCNet计费说明",
+     "url": "https://www.scnet.cn/help/docs/mainsite/maas/tutorial/billing.html"
+    }
+   ],
+   "notes": "2026-12-28新增干货包；待夸克同步。",
+   "sizeFormat": "10个模板 · 每模板含输入示例与检查清单",
+   "source": "站长原创整理",
+   "status": "published",
+   "tagline": "不用学提示词工程，复制模板填空就能用，每个都带检查清单防翻车。",
+   "tags": [
+    "提示词模板",
+    "工作流",
+    "会议纪要",
+    "周报",
+    "表格清洗"
+   ],
+   "title": "普通人AI工作流干货包：10个能直接套用的自动化模板",
+   "updatedAt": "2026-12-29T02:01:11.947Z",
    "verifiedAt": "2026-12-28"
+  },
+  {
+   "category": "工具",
+   "deadline": "",
+   "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/dd56b6e0ba52",
+   "extractCode": "",
+   "featured": false,
+   "id": 37,
+   "license": "原创整理，平台为官方免费层",
+   "links": [
+    {
+     "label": "Neon免费层官方说明",
+     "url": "https://neon.com/faqs/managed-postgres-databases-free-tier"
+    },
+    {
+     "label": "Supabase免费Postgres官方说明",
+     "url": "https://supabase.com/kb/faqs/platform/free-postgres-for-side-projects"
+    }
+   ],
+   "notes": "2026-12-29新增：Neon/Supabase官方免费层限额已逐项核实；提醒免费层有暂停/触顶规则，重要数据务必自备pg_dump备份。",
+   "sizeFormat": "限额对照表+连接/备份模板+上线清单",
+   "source": "Neon官方FAQ与Supabase官方知识库（2026-12-29核实）",
+   "status": "published",
+   "tagline": "0元给小站/副业项目配真数据库：两家免费层限额、暂停规则与防丢数据清单一次说清",
+   "tags": [
+    "免费数据库",
+    "Postgres",
+    "Neon",
+    "Supabase",
+    "建站",
+    "副业"
+   ],
+   "title": "免费Postgres数据库实战包 · Neon+Supabase限额对照附连接与备份清单",
+   "updatedAt": "2026-12-29T02:04:58.226Z",
+   "verifiedAt": "2026-12-29"
   },
   {
    "category": "软件工具",
    "deadline": "",
    "downloads": 0,
-   "driveUrl": "",
+   "driveUrl": "https://pan.quark.cn/s/90a342607530",
    "extractCode": "",
    "featured": false,
    "id": 32,
@@ -292,14 +328,14 @@
     "开源工具"
    ],
    "title": "个人数据备份实战包 · restic+rclone 3-2-1清单附恢复演练表",
-   "updatedAt": "2026-12-28T00:56:09.574Z",
+   "updatedAt": "2026-12-29T02:03:01.952Z",
    "verifiedAt": "2026-12-28"
   },
   {
    "category": "软件工具",
    "deadline": "",
    "downloads": 0,
-   "driveUrl": "",
+   "driveUrl": "https://pan.quark.cn/s/395a3a8557da",
    "extractCode": "",
    "featured": false,
    "id": 31,
@@ -328,14 +364,14 @@
     "备份"
    ],
    "title": "密码管理迁移实战包 · Bitwarden免费层+KeePassXC离线库附迁移清单",
-   "updatedAt": "2026-12-27T00:57:11.651Z",
-   "verifiedAt": "2026-12-28"
+   "updatedAt": "2026-12-29T02:02:28.145Z",
+   "verifiedAt": "2026-12-29"
   },
   {
    "category": "学习资料",
    "deadline": "",
    "downloads": 0,
-   "driveUrl": "",
+   "driveUrl": "https://pan.quark.cn/s/79520531d509",
    "extractCode": "",
    "featured": false,
    "id": 30,
@@ -364,7 +400,7 @@
     "作品集"
    ],
    "title": "前端到全栈免费自学路线包 · MDN 9模块+freeCodeCamp 6课附12周计划",
-   "updatedAt": "2026-12-27T00:57:11.651Z",
+   "updatedAt": "2026-12-29T02:02:05.889Z",
    "verifiedAt": "2026-12-28"
   },
   {
@@ -444,7 +480,7 @@
    ],
    "title": "Cloudflare 免费建站实战包 · Pages+Workers 限额表附部署清单",
    "updatedAt": "2026-12-27T02:02:38.579Z",
-   "verifiedAt": "2026-12-28"
+   "verifiedAt": "2026-12-29"
   },
   {
    "category": "提示词",
@@ -620,7 +656,7 @@
    ],
    "title": "免费服务器建站全流程 · Oracle ARM 附安全清单",
    "updatedAt": "2026-12-26T02:07:29.848Z",
-   "verifiedAt": "2026-12-28"
+   "verifiedAt": "2026-12-29"
   },
   {
    "category": "工具",
@@ -899,7 +935,7 @@
    "category": "工具",
    "deadline": "",
    "downloads": 0,
-   "driveUrl": "",
+   "driveUrl": "https://pan.quark.cn/s/1850d7d89341",
    "extractCode": "",
    "featured": false,
    "id": 35,
@@ -935,8 +971,8 @@
     "闲置回收"
    ],
    "title": "免费服务器长期白嫖避坑手册：Oracle / AWS / Azure / GCP 回收与扣费规则对照",
-   "updatedAt": "2026-12-28T07:26:25.148Z",
-   "verifiedAt": "2026-12-28"
+   "updatedAt": "2026-12-29T02:01:44.146Z",
+   "verifiedAt": "2026-12-29"
   }
  ],
  "today": "2026-12-29"
