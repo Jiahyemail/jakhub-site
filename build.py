@@ -91,7 +91,7 @@ def github_slug(g):
 def github_card(g):
     tags = "".join(f'<span class="tag">{esc(t)}</span>' for t in (g.get("tags") or []))
     url = esc(g.get("repoUrl") or "")
-    detail = f"github/{github_slug(g)}.html"
+    detail = f"github/{github_slug(g)}"
     title = esc(g.get("title"))
     stars = g.get("stars")
     star_s = f"★ {stars:,}" if isinstance(stars,int) else (f"★ {esc(stars)}" if stars else "")
@@ -123,7 +123,7 @@ def github_detail(g, all_github):
     slug = github_slug(g)
     title = esc(g.get("title")); repo = esc(g.get("repo")); url = esc(g.get("repoUrl") or "")
     desc = esc((g.get("summary") or "")[:150])
-    canonical = f"https://jakhub.eu.cc/github/{slug}.html"
+    canonical = f"https://jakhub.eu.cc/github/{slug}"
     stars = g.get("stars")
     star_s = f"★ {stars:,}" if isinstance(stars, int) else (f"★ {esc(stars)}" if stars else "")
     meta = " · ".join(x for x in [repo, star_s, esc(g.get("language")), esc(g.get("license")), esc(g.get("date"))] if x)
@@ -184,7 +184,7 @@ def github_detail(g, all_github):
 def sitemap_xml(github, today):
     urls = [("https://jakhub.eu.cc/", today, "daily", "1.0")]
     for g in sorted(github, key=lambda x: x.get("date") or "", reverse=True):
-        urls.append((f"https://jakhub.eu.cc/github/{github_slug(g)}.html", g.get("date") or today, "weekly", "0.8"))
+        urls.append((f"https://jakhub.eu.cc/github/{github_slug(g)}", g.get("date") or today, "weekly", "0.8"))
     body = "".join(f"<url><loc>{esc(u)}</loc><lastmod>{esc(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>" for u, d, c, pr in urls)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + body + "</urlset>\n"
 
