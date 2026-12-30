@@ -1,5 +1,5 @@
 {
- "nextUpdate": "今天 09:00",
+ "nextUpdate": "明天 09:00",
  "resources": [
   {
    "category": "提示词",
@@ -70,7 +70,7 @@
    ],
    "title": "云厂商新人赠金全攻略 · 四家对比附防扣费清单",
    "updatedAt": "2026-12-26T02:09:07.413Z",
-   "verifiedAt": "2026-12-29"
+   "verifiedAt": "2026-12-30"
   },
   {
    "category": "效率模板",
@@ -263,6 +263,42 @@
    "category": "工具",
    "deadline": "",
    "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/0a7527c76b33",
+   "extractCode": "",
+   "featured": false,
+   "id": 38,
+   "license": "原创整理；Uptime Kuma 为 MIT 开源协议，UptimeRobot 为官方免费层",
+   "links": [
+    {
+     "label": "UptimeRobot 免费计划（官方）",
+     "url": "https://uptimerobot.com/alternative-to-betterstack/"
+    },
+    {
+     "label": "Uptime Kuma 官方仓库（GitHub）",
+     "url": "https://github.com/louislam/uptime-kuma?utm_source=shipshelf&utm_medium=referral&utm_campaign=uptime-kuma"
+    }
+   ],
+   "notes": "2026-12-30 新增：UptimeRobot 免费层与 Uptime Kuma（MIT）均已打开官方页面核实。",
+   "sizeFormat": "两条路线+部署命令+7项配置清单",
+   "source": "UptimeRobot 官网、Uptime Kuma GitHub 官方仓库（2026-12-30 核实）",
+   "status": "published",
+   "tagline": "站点挂了第一时间知道：托管免费层与开源自托管两条路线，含部署命令与告警配置清单。",
+   "tags": [
+    "网站监控",
+    "告警",
+    "UptimeRobot",
+    "Uptime Kuma",
+    "自托管",
+    "免费工具"
+   ],
+   "title": "免费网站监控与告警实战包 · UptimeRobot 50个监控+自托管 Uptime Kuma 附告警清单",
+   "updatedAt": "2026-12-30T02:00:42.745Z",
+   "verifiedAt": "2026-12-30"
+  },
+  {
+   "category": "工具",
+   "deadline": "",
+   "downloads": 0,
    "driveUrl": "https://pan.quark.cn/s/dd56b6e0ba52",
    "extractCode": "",
    "featured": false,
@@ -293,7 +329,7 @@
    ],
    "title": "免费Postgres数据库实战包 · Neon+Supabase限额对照附连接与备份清单",
    "updatedAt": "2026-12-29T02:04:58.226Z",
-   "verifiedAt": "2026-12-29"
+   "verifiedAt": "2026-12-30"
   },
   {
    "category": "软件工具",
@@ -656,7 +692,7 @@
    ],
    "title": "免费服务器建站全流程 · Oracle ARM 附安全清单",
    "updatedAt": "2026-12-26T02:07:29.848Z",
-   "verifiedAt": "2026-12-29"
+   "verifiedAt": "2026-12-30"
   },
   {
    "category": "工具",
@@ -935,30 +971,30 @@
    "category": "工具",
    "deadline": "",
    "downloads": 0,
-   "driveUrl": "https://pan.quark.cn/s/1850d7d89341",
+   "driveUrl": "https://pan.quark.cn/s/b1551d78c801",
    "extractCode": "",
    "featured": false,
    "id": 35,
    "license": "原创整理；规则以四家官方页为准",
    "links": [
     {
-     "label": "Oracle Always Free",
+     "label": "Oracle Always Free（官方文档）",
      "url": "https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm"
     },
     {
-     "label": "AWS Free Tier",
+     "label": "AWS Free Tier（官网）",
      "url": "https://aws.amazon.com/free/"
     },
     {
-     "label": "Azure 免费账户",
-     "url": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account-c"
+     "label": "Azure 免费账户（官网）",
+     "url": "https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account"
     },
     {
-     "label": "Google Cloud 试用FAQ",
+     "label": "Google Cloud 试用 FAQ（官方）",
      "url": "https://cloud.google.com/signup-faqs"
     }
    ],
-   "notes": "2026-12-28新增干货包；待夸克同步。",
+   "notes": "已变更（2026-12-30 核实）：Oracle A1 现行规格为等效 2 OCPU/12GB，旧教程 4 核 24GB 已不适用；四家规则均已对照官方页更新。",
    "sizeFormat": "四家对照表 · 选型决策表 · 注册后10分钟清单",
    "source": "Oracle/AWS/Azure/GCP官方免费页（2026-12-28核实）",
    "status": "published",
@@ -971,8 +1007,8 @@
     "闲置回收"
    ],
    "title": "免费服务器长期白嫖避坑手册：Oracle / AWS / Azure / GCP 回收与扣费规则对照",
-   "updatedAt": "2026-12-29T02:01:44.146Z",
-   "verifiedAt": "2026-12-29"
+   "updatedAt": "2026-12-30T02:00:26.961Z",
+   "verifiedAt": "2026-12-30"
   }
  ],
  "today": "2026-12-30"

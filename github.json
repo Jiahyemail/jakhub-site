@@ -1,6 +1,78 @@
 {
  "github": [
   {
+   "date": "2026-12-30",
+   "language": "TypeScript",
+   "license": "Apache-2.0",
+   "repo": "nexu-io/opengame",
+   "repoUrl": "https://github.com/nexu-io/opengame",
+   "stars": 8042,
+   "summary": "把 Claude Code、Codex 等本地编码 Agent 变成游戏工作室：25 个可玩模板可改可换皮，还带 TapTap、微信/抖音小游戏等平台的发布指引。",
+   "tags": [
+    "AI游戏",
+    "Agent",
+    "TapTap"
+   ],
+   "title": "想做小游戏又不会 Unity？8000 星的 OpenGame 让编码 Agent 当游戏工作室",
+   "slug": "opengame",
+   "pain": "独立做游戏卡在两头：从零搭玩法和美术太慢，做好了上架各平台的打包、素材、提审清单又是一堆杂活。OpenGame 给本地编码 Agent 配了可玩模板和发布适配，把想法到可玩原型这段路缩短。",
+   "features": [
+    "25 个内置可玩模板（3D、像素、动漫、9:16 竖屏小游戏等），源码可编辑、可换皮改玩法",
+    "支持 Claude Code、Codex、DeepSeek 等 20+ 本地编码 Agent 驱动开发",
+    "带 TapTap、微信/抖音/QQ 小游戏、小红书、itch.io 等平台的发布与素材准备指引"
+   ],
+   "audience": "想做小游戏试水的独立开发者、副业探索者、用编码 Agent 做产品的人",
+   "caution": "模板换皮不等于原创，上架前把玩法与素材改出自己的东西并遵守各平台审核规则；收益宣传看看就好，不作承诺。云端版与模型调用可能收费，本地跑先看清依赖。"
+  },
+  {
+   "date": "2026-12-30",
+   "language": "Rust",
+   "license": "Apache-2.0",
+   "repo": "clipy-recorder/clipy",
+   "repoUrl": "https://github.com/clipy-recorder/clipy",
+   "stars": 6528,
+   "summary": "开源 AI 录屏工具：录下操作并口述，Claude Code、Codex、Cursor 能拿到转写、关键时刻和每步截图，照着做剩下的活。",
+   "tags": [
+    "AI录屏",
+    "Agent",
+    "工作流"
+   ],
+   "title": "录屏教 AI 干活：6500 星的 Clipy 让 Agent 看懂你演示的操作",
+   "slug": "clipy",
+   "pain": "很多重复操作说不清、写文档又太费劲，比如文件怎么命名、后台怎么点。Clipy 的思路是录一遍加口述，Agent 读转写、点击记录和步骤截图，就能把剩下的同类活接过去。",
+   "features": [
+    "一条命令安装，本地录制免账号，支持 Mac、Windows、Linux",
+    "把录屏转成转写文本、关键时刻与步骤截图，喂给 Claude Code、Codex、Cursor 等 Agent",
+    "也可把视频文件、YouTube/Loom 链接转成 Markdown 摘要，本地处理"
+   ],
+   "audience": "想把重复电脑操作交给 Agent 的人、做教程与产品演示的人",
+   "caution": "录屏可能录到敏感信息，分享前先检查；登录云端转写时音频会上传，不想上传就用本地/设备端模式。安装脚本会装多个组件，先看清它装什么。"
+  },
+  {
+   "date": "2026-12-30",
+   "language": "JavaScript",
+   "license": "MIT",
+   "repo": "erkamyaman/unslop-anything",
+   "repoUrl": "https://github.com/erkamyaman/unslop-anything",
+   "stars": 5398,
+   "summary": "给编码 Agent 的开源 Skill：专查 AI 生成感 UI——假数据、满屏渐变、emoji 当图标、键盘挡输入框，并按规则逐项修。",
+   "tags": [
+    "Skill",
+    "UI设计",
+    "去AI味"
+   ],
+   "title": "你的 App 一看就是 AI 做的？5300 星的 unslop-anything 专治生成感 UI",
+   "slug": "unslop-anything",
+   "pain": "AI 写页面快，但成品常有股熟悉的生成味：编造的统计数字、每行一个绿点、紫色渐变按钮、emoji 充当图标。unslop-anything 把这些毛病做成规则清单，让 Agent 先自查再逐项改。",
+   "features": [
+    "一条 npx 命令安装，支持 Claude Code、Codex、Cursor、Gemini CLI 等 Agent",
+    "规则逐条配示例，覆盖假数据、渐变滥用、emoji 图标、移动端布局等常见问题",
+    "免费 MIT 开源 Skill，网页与移动 App 都能查"
+   ],
+   "audience": "用 AI 做网站/App 的独立开发者、嫌自家产品有 AI 味的人",
+   "caution": "免费版修你指定的页面；Deep Clean 是付费附加服务（README 标注 3 次 5 美元，另加 Agent 用量），用不用自己掂量。改版建议先在副本上跑，确认不破坏功能再合并。"
+  },
+  {
    "date": "2026-12-29",
    "language": "TypeScript",
    "license": "MIT",
