@@ -1,6 +1,78 @@
 {
  "github": [
   {
+   "date": "2026-12-31",
+   "language": "TypeScript",
+   "license": "MIT",
+   "repo": "Leonxlnx/cinetic",
+   "repoUrl": "https://github.com/Leonxlnx/cinetic",
+   "stars": 16381,
+   "summary": "给编码 Agent 的动效 Skill：写一份简报，Claude Code/Codex 就能写脚本、做动画、配乐并导出产品发布片，成片之外还留可编辑源码。",
+   "tags": [
+    "AI视频",
+    "Skill",
+    "产品发布"
+   ],
+   "title": "产品发布片不用外包剪辑：1.6 万星的 Cinetic 让编码 Agent 当动效导演",
+   "slug": "cinetic",
+   "pain": "独立产品最缺的不是功能，是能拿得出手的发布视频：找剪辑外包贵且来回改，套模板又千篇一律。Cinetic 把动效做成 Agent 能执行的 Skill，改文案、换节奏都是改代码，不用重新渲染一遍工程文件。",
+   "features": [
+    "一条命令装进 Claude Code、Codex 等编码 Agent，简报进、成片加可编辑源码出",
+    "默认 1920×1080、60fps 导出，文字与图形动画、配乐卡点由 Agent 编排",
+    "MIT 开源，v3.1.0 于 2026-12-26 发布，近期仍在快速迭代"
+   ],
+   "audience": "独立开发者、做产品发布与功能演示的人、想给副业项目配宣传片的人",
+   "caution": "MIT 只覆盖代码，音效/配乐目录链接的是第三方录音，各有授权条款，发布前逐条核对并按要求署名；Agent 的模型用量另行计费。项目单人维护、迭代快，商用建议锁定版本。"
+  },
+  {
+   "date": "2026-12-31",
+   "language": "TypeScript",
+   "license": "Apache-2.0",
+   "repo": "nexu-io/opentv",
+   "repoUrl": "https://github.com/nexu-io/opentv",
+   "stars": 2911,
+   "summary": "开源 AI 短剧/漫剧工作室：210+ 可改模板、角色与画风锁定、配音字幕与本地合成，编码 Agent 可经 MCP 直接导演全流程。",
+   "tags": [
+    "AI短剧",
+    "AI视频",
+    "Agent"
+   ],
+   "title": "想做 AI 短剧先别买课：2900 星的 OpenTV 开源了 210+ 模板和全流程",
+   "slug": "opentv",
+   "pain": "AI 短剧难的不是生成单个镜头，而是角色跨镜不变脸、画风统一、配音字幕对齐这些流水线杂活。OpenTV 把分镜、锁定、重试、配音、字幕、合成串成一个本地优先的工作台，模板先跑通再改成自己的。",
+   "features": [
+    "210+ 短剧、漫剧、口型广告模板可一键改角色、画风、配音与语言",
+    "角色/场景/道具锁定并带入后续镜头，9:16 与 16:9 本地用 FFmpeg 合成带字幕成片",
+    "Apache-2.0 开源，支持 Claude Code、Codex 等 Agent 经 MCP 驱动，2026-12-29 仍有新版"
+   ],
+   "audience": "AI 短剧/漫剧创作者、想验证短剧副业流程的人、做竖屏内容的小团队",
+   "caution": "开源的是工具本身，视频/配音等模型调用通常要自备 API 并付费，先算单集成本；模板与素材的版权、平台对 AI 内容的标识要求自己核对，爆款与收益宣传不作承诺。"
+  },
+  {
+   "date": "2026-12-31",
+   "language": "Go",
+   "license": "Apache-2.0",
+   "repo": "DIYgod/pinky",
+   "repoUrl": "https://github.com/DIYgod/pinky",
+   "stars": 3721,
+   "summary": "开源 MCP 工具让 Claude Code、Codex 等 Agent 操作真实 iPhone/Android 手机，你在电脑上盯着、批风险步骤、随时接管。",
+   "tags": [
+    "Agent",
+    "MCP",
+    "手机自动化"
+   ],
+   "title": "让 AI 替你点手机但你能随时喊停：3700 星的 Pinky 开源了",
+   "slug": "pinky",
+   "pain": "很多事只能在手机 App 里做，电脑上的 Agent 再强也够不着。Pinky 在中间架了一层带审批的网关：Agent 负责点按与输入，敏感步骤先经你批准，每一步都有记录可回看。",
+   "features": [
+    "兼容任何支持 MCP 的 Agent（Claude Code、Codex、Cursor 等），一键接入设置",
+    "也能在手机端独立运行，自选 DeepSeek、Qwen、Claude、GPT 或本地模型",
+    "Apache-2.0 免费开源、无需注册账号，风险步骤需人工批准"
+   ],
+   "audience": "想把手机重复操作交给 Agent 的人、做 App 测试与自动化的开发者",
+   "caution": "项目仍是 pre-alpha，迭代极快；iPhone 支持随 iOS 版本差异较大，低版本需额外组件。让 Agent 操作真实手机前先想清账号与支付风险，银行、密码类 App 不要交给它，自动化也要遵守各 App 规则。"
+  },
+  {
    "date": "2026-12-30",
    "language": "TypeScript",
    "license": "Apache-2.0",
