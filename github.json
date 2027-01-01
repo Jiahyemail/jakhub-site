@@ -1,6 +1,78 @@
 {
  "github": [
   {
+   "date": "2027-01-01",
+   "language": "TypeScript",
+   "license": "Apache-2.0",
+   "repo": "heygen-com/hyperframes",
+   "repoUrl": "https://github.com/heygen-com/hyperframes",
+   "stars": 116391,
+   "summary": "HeyGen 开源的 AI 视频编辑框架：写 HTML/CSS/JS 就能渲染成 MP4，Claude Code、Codex 等 Agent 可直接写场景、改素材、导出成片。",
+   "tags": [
+    "AI视频",
+    "Agent",
+    "开源编辑器"
+   ],
+   "title": "写网页就能出视频：11.6 万星的 HyperFrames 把剪辑变成了写代码",
+   "slug": "hyperframes",
+   "pain": "做产品演示、数据动画这类视频，用传统剪辑软件改一个数字就要重拖时间线，用 AI 生成视频又控制不了文字和版式。HyperFrames 让 Agent 把每个场景写成网页，再确定性渲染成 MP4，改文案、换数据都是改代码。",
+   "features": [
+    "HTML、CSS、JavaScript 写场景，本地渲染为 MP4，无按次渲染费",
+    "带 Agent Skills，可装进 Claude Code、Codex 等编码 Agent 驱动剪辑",
+    "Apache-2.0 开源可商用，另有 Studio 桌面应用可选"
+   ],
+   "audience": "做产品演示、数据可视化视频的人、想用编码 Agent 批量出片的独立开发者",
+   "caution": "开源框架免费，但 HeyGen 的云端模型、Studio Pro 等附加服务可能收费；字体、音乐、素材的授权要自己核对。项目迭代快，商用建议锁定版本。"
+  },
+  {
+   "date": "2027-01-01",
+   "language": "Python",
+   "license": "MIT",
+   "repo": "zhouxiaoka/autoclip",
+   "repoUrl": "https://github.com/zhouxiaoka/autoclip",
+   "stars": 25660,
+   "summary": "开源 AI 切片工具：长视频、播客、访谈丢进去，自动挑高光、竖屏重构、烧字幕、做封面和发布文案，本地运行、零订阅。",
+   "tags": [
+    "AI剪辑",
+    "短视频",
+    "MCP"
+   ],
+   "title": "长视频切短视频不用订 OpusClip：2.5 万星的 AutoClip 本地免费跑",
+   "slug": "autoclip",
+   "pain": "一期播客或访谈切成短视频，最耗时间的是反复看片挑高光、卡点、加字幕做封面。AutoClip 把这条流水线搬到本机：剪辑渲染不出本机，模型只负责挑片段和写文案，还能接本地模型全离线。",
+   "features": [
+    "自动转写、挑高光、跟踪说话人做 9:16 竖屏重构，生成字幕、封面与发布文案",
+    "本地优先、零订阅：自带 API Key，或用 Ollama/LM Studio 加 Whisper/SenseVoice 离线跑",
+    "MIT 开源，带 MCP 服务，Claude Code、Codex、Cursor 可直接调用剪视频"
+   ],
+   "audience": "播客、访谈、课程、直播回放的创作者，想批量做切片的副业玩家",
+   "caution": "云端模型调用按供应商费率自付，本地模型吃电脑性能；桌面包未做代码签名，安装时系统会弹安全提示，只从官方仓库下载。二创发布注意原视频版权与各平台规则。"
+  },
+  {
+   "date": "2027-01-01",
+   "language": "Go",
+   "license": "MIT",
+   "repo": "yetone/alma",
+   "repoUrl": "https://github.com/yetone/alma",
+   "stars": 8480,
+   "summary": "2026-12-24 刚开源的 Agent 工作台：把 Claude Code、Codex 等会话变成聊天列表，哪个等你确认一眼看到，手机上也能回。",
+   "tags": [
+    "Agent",
+    "工作台",
+    "跨端"
+   ],
+   "title": "多个 Agent 同时干活盯不过来？8400 星的 Alma 开源了跨端指挥台",
+   "slug": "alma",
+   "pain": "同时跑几个编码 Agent，最怕某个卡在等确认而你不知道，回来才发现白等半天。Alma 把各 Agent 会话收进一个图形界面，谁需要你介入就置顶提醒，离开电脑也能用手机接着回。",
+   "features": [
+    "桌面加 iPhone/Android 跨端，Claude Code、Codex 等会话统一成聊天视图",
+    "自带 Agent 运行时，支持多家模型、Skills、MCP、内置浏览器与本地记忆",
+    "MIT 开源，含无头 Linux 服务端可自部署，2026-12-24 开源后仍在高频更新"
+   ],
+   "audience": "同时跑多个编码 Agent 的开发者、想在手机上盯 Agent 进度的人",
+   "caution": "项目仍是 Beta、更新极快，接口与界面可能变；模型费用自付，远程访问自己的电脑前先想清权限与安全设置，别把高权限会话随手暴露到公网。"
+  },
+  {
    "date": "2026-12-31",
    "language": "TypeScript",
    "license": "MIT",
