@@ -1,5 +1,5 @@
 {
- "nextUpdate": "今天 09:00",
+ "nextUpdate": "明天 09:00",
  "resources": [
   {
    "category": "提示词",
@@ -263,6 +263,42 @@
    "category": "工具",
    "deadline": "",
    "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/de38b450bfd9",
+   "extractCode": "",
+   "featured": false,
+   "id": 40,
+   "license": "原创整理；服务为 Upstash 官方免费层",
+   "links": [
+    {
+     "label": "Upstash Redis 定价（官方）",
+     "url": "https://upstash.com/pricing/redis"
+    },
+    {
+     "label": "Upstash Redis 计费文档（官方）",
+     "url": "https://upstash.com/docs/redis/overall/billing"
+    }
+   ],
+   "notes": "免费层：250MB、50万命令/月、10GB带宽、1个数据库、无需绑卡（官方计费文档）。绑卡即升级付费且免费额度不再适用，慎绑。",
+   "sizeFormat": "实战包 · 含2段代码+清单",
+   "source": "Upstash 官方定价页与计费文档（2027-01-01 核实）",
+   "status": "published",
+   "tagline": "无需绑卡的免费 Redis：给小站加缓存、限流与验证码过期，附可复制代码与防超额清单",
+   "tags": [
+    "Redis",
+    "Upstash",
+    "缓存",
+    "限流",
+    "免费层",
+    "Serverless"
+   ],
+   "title": "免费 Redis 实战包 · Upstash 250MB/50万命令附缓存与限流代码",
+   "updatedAt": "2027-01-01T02:00:34.719Z",
+   "verifiedAt": "2027-01-01"
+  },
+  {
+   "category": "工具",
+   "deadline": "",
+   "downloads": 0,
    "driveUrl": "https://pan.quark.cn/s/2280d41985bc",
    "extractCode": "",
    "featured": false,
@@ -292,7 +328,7 @@
    ],
    "title": "免费邮件发送实战包 · Resend每月3000封附域名验证与防进垃圾箱清单",
    "updatedAt": "2026-12-31T02:01:36.203Z",
-   "verifiedAt": "2026-12-31"
+   "verifiedAt": "2027-01-01"
   },
   {
    "category": "工具",
@@ -364,7 +400,7 @@
    ],
    "title": "免费Postgres数据库实战包 · Neon+Supabase限额对照附连接与备份清单",
    "updatedAt": "2026-12-29T02:04:58.226Z",
-   "verifiedAt": "2026-12-31"
+   "verifiedAt": "2027-01-01"
   },
   {
    "category": "软件工具",
@@ -551,7 +587,7 @@
    ],
    "title": "Cloudflare 免费建站实战包 · Pages+Workers 限额表附部署清单",
    "updatedAt": "2026-12-27T02:02:38.579Z",
-   "verifiedAt": "2026-12-31"
+   "verifiedAt": "2027-01-01"
   },
   {
    "category": "提示词",
@@ -607,9 +643,9 @@
   },
   {
    "category": "羊毛教程",
-   "deadline": "2026-12-31",
+   "deadline": "",
    "downloads": 0,
-   "driveUrl": "https://pan.quark.cn/s/b77e54337f45",
+   "driveUrl": "https://pan.quark.cn/s/31182a769884",
    "extractCode": "",
    "featured": false,
    "id": 15,
@@ -636,7 +672,7 @@
      "url": "https://www.siliconflow.cn/"
     }
    ],
-   "notes": "官方新人额度/免费层，额度与期限以各控制台为准。百炼务必开启免费额度用完即停。",
+   "notes": "已变更（2027-01-01 核实）：腾讯 TokenHub 新人包本期领取截至2026-12-31，已领额度1年内有效；百度千帆官方页本次未能核实；其余平台以各自控制台实时额度为准。用本人真实信息注册，不多账号薅额度。",
    "sizeFormat": "五家手册 · 含Python代码",
    "source": "阿里云 / 百度智能云 / 腾讯云 / 智谱 / 硅基流动官网",
    "status": "published",
@@ -651,8 +687,8 @@
     "含代码"
    ],
    "title": "国内大模型免费额度领取手册 · 含 Python 接入代码",
-   "updatedAt": "2026-12-26T02:07:29.866Z",
-   "verifiedAt": "2026-12-31"
+   "updatedAt": "2027-01-01T02:01:23.862Z",
+   "verifiedAt": "2027-01-01"
   },
   {
    "category": "AI资源",
