@@ -1,6 +1,78 @@
 {
  "github": [
   {
+   "date": "2027-01-02",
+   "language": "HTML",
+   "license": "MIT",
+   "repo": "doorlessai/explainer-video",
+   "repoUrl": "https://github.com/doorlessai/explainer-video",
+   "stars": 8585,
+   "summary": "给编码 Agent 的开源 Skill：133 个 Three.js/Canvas 确定性模板，借鉴 100+ 热门解说频道视觉风格，一句提示词本地渲染 1080p 解说视频，零 AI 视频 API 费。",
+   "tags": [
+    "AI视频",
+    "Skill",
+    "解说视频"
+   ],
+   "title": "解说视频不用抽卡：8500 星的 Explainer Video 用代码渲染 133 种风格",
+   "slug": "explainer-video",
+   "pain": "用 AI 视频模型做知识解说，文字和数字经常糊掉、编错，改一个词就要重新抽卡。Explainer Video 反过来：画面是 Three.js 和 Canvas 代码模板，文字数据精确，改文案就是改代码，本地渲染不花生成费。",
+   "features": [
+    "133 个确定性模板：100+ 借鉴热门 YouTube 解说频道视觉风格，另有 SaaS 发布、CLI 演示与 Shorts 模板",
+    "一句提示词选风格，Claude Code、Codex、Cursor 等 Agent 本地导出带配音、字幕与音效的 1080p MP4",
+    "MIT 开源，2026-12-06 建仓、2027-01-01 仍在更新，官网可在线预览各风格"
+   ],
+   "audience": "做知识解说、产品演示、数据讲解视频的人，想低成本批量出片的独立创作者",
+   "caution": "借鉴的是视觉风格不是原频道素材，发布时不要冒充原频道或照搬其文案画面；配音等外部服务如需调用另行计费。项目较新，模板效果先在线预览再决定。"
+  },
+  {
+   "date": "2027-01-02",
+   "language": "Python",
+   "license": "MIT",
+   "repo": "DeadInternetStudios/wet-pixels",
+   "repoUrl": "https://github.com/DeadInternetStudios/wet-pixels",
+   "stars": 5303,
+   "summary": "2026-12-30 刚开源的像素游戏 Skill 加 Python 工具包：让编码 Agent 产出风格统一的像素美术，Godot 里还有实时 3D 光影、天气与昼夜。",
+   "tags": [
+    "AI游戏",
+    "Skill",
+    "像素美术"
+   ],
+   "title": "像素游戏美术不用逐帧抠：5300 星的 Wet Pixels 3 天冲上新星榜",
+   "slug": "wet-pixels",
+   "pain": "独立做像素游戏，美术最容易翻车：像素大小不一、色板飘、光影是平的、走路滑步。Wet Pixels 把这些坑做成 Agent 能执行的 Skill 和工具，每解决一个场景的问题就沉淀成下一个场景能复用的工具。",
+   "features": [
+    "把仓库链接发给 Claude Code 或 Codex 即可安装 Skill，/pixel 或 $pixel 一句话出场景",
+    "像素画在画布上是真像素，进 Godot 后可做实时 3D 光照、天气和昼夜变化，其他引擎也能用工具包",
+    "MIT 开源，2026-12-30 建仓三天 5300 星，2027-01-01 仍在高频推送"
+   ],
+   "audience": "做像素风独立游戏的人、用编码 Agent 做游戏原型的人",
+   "caution": "仍是 alpha 阶段（0.3.0 alpha.1），接口可能变，商用建议锁定版本；生成美术的版权与所用模型条款自己核对，上架前改出自己的风格。"
+  },
+  {
+   "date": "2027-01-02",
+   "language": "Rust",
+   "license": "MIT",
+   "repo": "AliSharjeell/BUADive",
+   "repoUrl": "https://github.com/AliSharjeell/BUADive",
+   "stars": 1679,
+   "summary": "Rust 写的开源电脑操作 Agent：语音下令、干活中途能改主意，每一步可见可停；用你已有的 AI 订阅或 API Key，不另收订阅费。",
+   "tags": [
+    "Agent",
+    "电脑操作",
+    "语音"
+   ],
+   "title": "动口指挥电脑干活：1600 星的 BUA Dive 开源，中途改口它立刻转向",
+   "slug": "buadive",
+   "pain": "电脑操作类 Agent 常见毛病是慢和不听劝：一句指令发出去只能干等，想改主意只能停掉重来。BUA Dive 主打边干边说，你在它执行时补一句，它就改道；简单命令本地直接执行，不必事事问模型。",
+   "features": [
+    "Windows、macOS、Linux 三平台，Rust 原生实现，语音识别在本机运行",
+    "可登录已有的 ChatGPT/Codex、Claude Code 等订阅，也可自带 API Key 或本地模型，本身不收订阅费",
+    "MIT 开源，2026-12-25 建仓、2027-01-02 仍在更新；每步有时间线记录，Esc 随时停"
+   ],
+   "audience": "想用语音把电脑重复操作交给 Agent 的人、同时用多家 AI 订阅的人",
+   "caution": "让 Agent 操作真实电脑前先想清权限：银行、密码类应用不要交给它，重要文件先备份；模型用量按你自己的订阅或 API 计费，项目迭代快，更新前看发布说明。"
+  },
+  {
    "date": "2027-01-01",
    "language": "TypeScript",
    "license": "Apache-2.0",
