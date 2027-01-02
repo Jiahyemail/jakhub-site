@@ -1,5 +1,5 @@
 {
- "nextUpdate": "今天 09:00",
+ "nextUpdate": "明天 09:00",
  "resources": [
   {
    "category": "提示词",
@@ -263,6 +263,42 @@
    "category": "工具",
    "deadline": "",
    "downloads": 0,
+   "driveUrl": "https://pan.quark.cn/s/af9a7d03eafa",
+   "extractCode": "",
+   "featured": false,
+   "id": 41,
+   "license": "原创整理，服务为Cloudflare官方免费层",
+   "links": [
+    {
+     "label": "Cloudflare R2定价与免费层（官方文档）",
+     "url": "https://developers.cloudflare.com/r2/pricing/"
+    },
+    {
+     "label": "Cloudflare R2 CLI入门（官方文档）",
+     "url": "https://developers.cloudflare.com/r2/get-started/cli"
+    }
+   ],
+   "notes": "官方免费层：每月10 GB-month Standard存储、100万Class A、1000万Class B、出站免费；Infrequent Access无免费额度。超额按量计费，注意用量。",
+   "sizeFormat": "实战包·含3种接入方式与防扣费清单",
+   "source": "Cloudflare R2官方定价与CLI文档（2027-01-02核实）",
+   "status": "published",
+   "tagline": "图片、附件、备份文件别塞服务器：R2每月10GB免费、出站流量不收费，附Wrangler/rclone/预签名URL三套做法。",
+   "tags": [
+    "Cloudflare",
+    "R2",
+    "对象存储",
+    "免费存储",
+    "文件上传",
+    "备份"
+   ],
+   "title": "免费对象存储实战包 · Cloudflare R2每月10GB附上传与防扣费清单",
+   "updatedAt": "2027-01-02T02:03:08.531Z",
+   "verifiedAt": "2027-01-02"
+  },
+  {
+   "category": "工具",
+   "deadline": "",
+   "downloads": 0,
    "driveUrl": "https://pan.quark.cn/s/de38b450bfd9",
    "extractCode": "",
    "featured": false,
@@ -293,7 +329,7 @@
    ],
    "title": "免费 Redis 实战包 · Upstash 250MB/50万命令附缓存与限流代码",
    "updatedAt": "2027-01-01T02:00:34.719Z",
-   "verifiedAt": "2027-01-01"
+   "verifiedAt": "2027-01-02"
   },
   {
    "category": "工具",
@@ -328,7 +364,7 @@
    ],
    "title": "免费邮件发送实战包 · Resend每月3000封附域名验证与防进垃圾箱清单",
    "updatedAt": "2026-12-31T02:01:36.203Z",
-   "verifiedAt": "2027-01-01"
+   "verifiedAt": "2027-01-02"
   },
   {
    "category": "工具",
@@ -400,7 +436,7 @@
    ],
    "title": "免费Postgres数据库实战包 · Neon+Supabase限额对照附连接与备份清单",
    "updatedAt": "2026-12-29T02:04:58.226Z",
-   "verifiedAt": "2027-01-01"
+   "verifiedAt": "2027-01-02"
   },
   {
    "category": "软件工具",
@@ -472,7 +508,7 @@
    ],
    "title": "密码管理迁移实战包 · Bitwarden免费层+KeePassXC离线库附迁移清单",
    "updatedAt": "2026-12-29T02:02:28.145Z",
-   "verifiedAt": "2026-12-31"
+   "verifiedAt": "2027-01-02"
   },
   {
    "category": "学习资料",
@@ -587,7 +623,7 @@
    ],
    "title": "Cloudflare 免费建站实战包 · Pages+Workers 限额表附部署清单",
    "updatedAt": "2026-12-27T02:02:38.579Z",
-   "verifiedAt": "2027-01-01"
+   "verifiedAt": "2027-01-02"
   },
   {
    "category": "提示词",
@@ -645,7 +681,7 @@
    "category": "羊毛教程",
    "deadline": "",
    "downloads": 0,
-   "driveUrl": "https://pan.quark.cn/s/31182a769884",
+   "driveUrl": "https://pan.quark.cn/s/3d46c29ab6dc",
    "extractCode": "",
    "featured": false,
    "id": 15,
@@ -672,7 +708,7 @@
      "url": "https://www.siliconflow.cn/"
     }
    ],
-   "notes": "已变更（2027-01-01 核实）：腾讯 TokenHub 新人包本期领取截至2026-12-31，已领额度1年内有效；百度千帆官方页本次未能核实；其余平台以各自控制台实时额度为准。用本人真实信息注册，不多账号薅额度。",
+   "notes": "已变更（2027-01-02核实）：腾讯TokenHub新人包活动期截至2026-12-31已截止，已领额度以控制台为准；其余各家额度以官方控制台为准，百度千帆官方页今日未能核实。",
    "sizeFormat": "五家手册 · 含Python代码",
    "source": "阿里云 / 百度智能云 / 腾讯云 / 智谱 / 硅基流动官网",
    "status": "published",
@@ -687,8 +723,8 @@
     "含代码"
    ],
    "title": "国内大模型免费额度领取手册 · 含 Python 接入代码",
-   "updatedAt": "2027-01-01T02:01:23.862Z",
-   "verifiedAt": "2027-01-01"
+   "updatedAt": "2027-01-02T02:03:45.991Z",
+   "verifiedAt": "2027-01-02"
   },
   {
    "category": "AI资源",
@@ -763,7 +799,7 @@
    ],
    "title": "免费服务器建站全流程 · Oracle ARM 附安全清单",
    "updatedAt": "2026-12-26T02:07:29.848Z",
-   "verifiedAt": "2026-12-31"
+   "verifiedAt": "2027-01-02"
   },
   {
    "category": "工具",
@@ -1010,7 +1046,7 @@
    ],
    "title": "摄影与剪辑免费素材包：素材站授权对照+航拍合规清单",
    "updatedAt": "2026-12-26T02:02:15.416Z",
-   "verifiedAt": "2026-12-31"
+   "verifiedAt": "2027-01-02"
   },
   {
    "category": "学习资料",
